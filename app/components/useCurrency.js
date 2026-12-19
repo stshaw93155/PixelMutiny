@@ -68,7 +68,14 @@ function subscribeCurrency(callback) {
 }
 
 function getCurrencySnapshot() {
-  return getInitialCurrency();
+  if (typeof window === 'undefined') return 'INR';
+  try {
+    const saved = localStorage.getItem('pixelmutiny_currency');
+    if (saved && ['INR', 'USD', 'PK_USD', 'PKR'].includes(saved)) {
+      return saved;
+    }
+  } catch {}
+  return detectCountryCurrency();
 }
 
 function getServerCurrencySnapshot() {
@@ -87,6 +94,10 @@ export function useCurrency() {
     if (typeof window === 'undefined') return;
 
     let isMounted = true;
+    try {
+      const manual = localStorage.getItem('pixelmutiny_currency_manual');
+      if (manual === 'true') return () => {};
+    } catch {}
     fetch('/api/geo')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -110,6 +121,7 @@ export function useCurrency() {
     if (!['INR', 'USD', 'PK_USD', 'PKR'].includes(newCurrency)) return;
     try {
       localStorage.setItem('pixelmutiny_currency', newCurrency);
+      localStorage.setItem('pixelmutiny_currency_manual', 'true');
       window.dispatchEvent(new Event('pixelmutiny_currency_change'));
     } catch {}
   }, []);

@@ -14,7 +14,7 @@ export default function TermsOfUsePage() {
   const lastUpdated = 'October 30, 2026';
 
   return (
-    <div className="min-h-screen bg-[#F5F6F8] text-[#0A0F1F] pt-28 pb-20 px-4 sm:px-8 md:px-12 selection:bg-[#1F3FFF] selection:text-white">
+    <div className="pm-subpage-top bg-[#F8FAFC] text-slate-900 pb-20 px-4 sm:px-8 md:px-12" style={{ minHeight: '100vh', paddingBottom: 80 }}>
       <div className="max-w-4xl mx-auto">
         {/* Back navigation */}
         <Link
@@ -115,7 +115,7 @@ export default function TermsOfUsePage() {
             </p>
             <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E4E6EB] text-xs font-mono space-y-1 text-[#0A0F1F]">
               <div><strong>Entity:</strong> PixelMutiny DigiMedia Private Limited</div>
-              <div><strong>Design Lab:</strong> DLF Cyber Hub, Phase 2, Gurugram, Delhi NCR 122002, India</div>
+              <div><strong>Design Lab:</strong> DLF Cyber Hub Design Lab, Phase 2, Sector 24, Gurugram — NCR 122002, India</div>
               <div><strong>Inquiries:</strong> <a href="mailto:hello@pixelmutiny.com" className="text-[#1F3FFF] hover:underline">hello@pixelmutiny.com</a></div>
             </div>
           </section>

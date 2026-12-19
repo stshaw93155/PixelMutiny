@@ -1,45 +1,58 @@
+import { Plus_Jakarta_Sans, Inter } from 'next/font/google';
 import './gilroy.css';
 import './globals.css';
 import './onlines-theme.css';
+import './redesign.css';
 import GlobalShell from './components/GlobalShell';
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+  display: 'swap',
+});
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://pixelmutiny.com';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'PixelMutiny DigiMedia — Break the Template. Built Different.',
+  title: 'PixelMutiny DigiMedia — High-Converting Next.js Websites & Growth Retainers',
   description:
-    'PixelMutiny DigiMedia Private Limited is a strategy-led digital agency that builds websites, brand identities, creative production, and business automation workflows.',
+    'High-converting Next.js websites and automated lead systems—launched fast and grown every month. Partner with PixelMutiny DigiMedia for setup sprints and monthly retainers.',
   alternates: {
     canonical: '/',
   },
   keywords: [
     'PixelMutiny',
     'PixelMutiny DigiMedia',
-    'PixelMutiny DigiMedia Private Limited',
-    'Website Design & Development',
-    'Landing Page Design',
+    'Next.js Web Development',
+    'Conversion Website Sprint',
+    'Lead Automation Systems',
+    'Monthly Growth Retainers',
+    'CRM & WhatsApp Automation',
     'UI/UX Design',
-    'Dashboard Design & Development',
-    'Brand Identity & Design',
-    'CRM Implementation',
-    'Business Automation',
-    'Video Editing',
-    'Meta Ads',
+    'Landing Page Design',
   ],
   authors: [{ name: 'PixelMutiny DigiMedia Private Limited' }],
   openGraph: {
-    title: 'PixelMutiny DigiMedia — Break the Template. Built Different.',
+    title: 'PixelMutiny DigiMedia — High-Converting Next.js Websites & Growth Retainers',
     description:
-      'PixelMutiny DigiMedia Private Limited is a strategy-led digital agency that builds websites, brand identities, creative production, and business automation workflows.',
+      'High-converting Next.js websites and automated lead systems—launched fast and grown every month.',
     url: '/',
     siteName: 'PixelMutiny DigiMedia',
     images: [
       {
-        url: '/website-design/01-home-landing.png',
+        url: '/projects/avenor.png',
         width: 1200,
         height: 630,
-        alt: 'PixelMutiny DigiMedia Creative & Digital Studio',
+        alt: 'PixelMutiny DigiMedia — Next.js Websites and Growth Systems',
       },
     ],
     locale: 'en_US',
@@ -47,10 +60,10 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PixelMutiny DigiMedia — Break the Template. Built Different.',
+    title: 'PixelMutiny DigiMedia — High-Converting Next.js Websites & Growth Retainers',
     description:
-      'We design, build, and grow brands. Websites, landing pages, UI/UX, dashboards, logos, graphics, reels, and Meta Ads, all under one roof.',
-    images: ['/website-design/01-home-landing.png'],
+      'High-converting Next.js websites and automated lead systems—launched fast and grown every month.',
+    images: ['/projects/avenor.png'],
   },
   icons: {
     icon: '/img/logo-main.png',
@@ -73,56 +86,52 @@ const jsonLd = {
   alternateName: 'PixelMutiny',
   url: SITE_URL,
   logo: `${SITE_URL}/img/logo-main.png`,
-  image: `${SITE_URL}/website-design/01-home-landing.png`,
+  image: `${SITE_URL}/projects/avenor.png`,
   description:
-    'PixelMutiny DigiMedia Private Limited is a strategy-led digital agency delivering high-converting websites, branding, creative production, and business automation.',
+    'High-converting Next.js websites and automated lead systems—launched fast and grown every month.',
   telephone: '+919315580036',
-  email: 'founder@pixelmutiny.com',
+  email: 'hello@pixelmutiny.com',
   priceRange: '₹₹₹',
   address: {
     '@type': 'PostalAddress',
+    streetAddress: 'DLF Cyber Hub Design Lab, Phase 2, Sector 24',
     addressLocality: 'Gurugram',
     addressRegion: 'Haryana',
+    postalCode: '122002',
     addressCountry: 'IN',
   },
-  sameAs: [
-    'https://instagram.com/pixelmutiny',
-    'https://linkedin.com/company/pixelmutiny',
-  ],
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '10:00',
+    closes: '19:00',
+  },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'PixelMutiny Agency Services',
+    name: 'PixelMutiny Sprints & Retainers',
     itemListElement: [
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Digital Experiences & Website Development',
-          description: 'High-performance Next.js websites, custom landing pages, and interactive WebGL experiences.',
+          name: 'Conversion Website Sprint',
+          description: 'Custom Next.js site (up to 5 pages), mobile-first UI, technical SEO, analytics, and launch support.',
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Brand Identity & Visual Systems',
-          description: 'Comprehensive brand systems, typography, color palettes, vector assets, and design guidelines.',
+          name: 'Website + Lead System Sprint',
+          description: 'Custom Next.js site plus CRM/WhatsApp lead capture, booking calendar integration, and automated email follow-ups.',
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Content Production & Social Media',
-          description: 'Short-form video editing, kinetic motion design, reels, and multi-channel campaign creatives.',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Performance Marketing & Lead Automation',
-          description: 'Meta and Google Ads management, CRM pipelines, webhook lead distribution, and automated workflows.',
+          name: 'Growth & Lead Engine Retainer',
+          description: 'Site care, new landing page or funnel test monthly, CRM/WhatsApp automation upkeep, ad/social creatives, and conversion review calls.',
         },
       },
     ],
@@ -131,7 +140,11 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${plusJakartaSans.variable} ${inter.variable}`}
+    >
       <body>
         <script
           type="application/ld+json"

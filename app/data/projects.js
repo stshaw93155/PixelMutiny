@@ -585,7 +585,7 @@ export const PROJECTS = [
     tech: ['Next.js 16', 'React 19', 'Tailwind CSS v4', 'Cormorant Garamond', 'Plus Jakarta Sans'],
     liveUrl: null,
     isConcept: false,
-    award: 'ECOMMERCE SITE OF THE YEAR',
+    award: 'CLIENT PROJECT',
     metric: '+275% AOV & CONVERSION',
     heroImg: '/projects/morrow-house.jpg',
     coverImg: '/projects/morrow-house-hero.jpg',

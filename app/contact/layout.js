@@ -1,19 +1,19 @@
 export const metadata = {
-  title: 'Initiate Project Sprint — Request Proposal | PixelMutiny DigiMedia',
+  title: 'Book a Strategy Call — PixelMutiny DigiMedia',
   description:
-    'Book a discovery sprint, schedule a meeting, or request a custom proposal with PixelMutiny DigiMedia. Direct founder communication and 24-hour brief turnaround.',
+    'Book a 20-minute strategy call to map your Next.js setup sprint or monthly growth retainer. Direct founder review within 24 business hours.',
   alternates: {
     canonical: '/contact',
   },
   openGraph: {
-    title: 'Initiate Project Sprint — Request Proposal | PixelMutiny DigiMedia',
+    title: 'Book a Strategy Call — PixelMutiny DigiMedia',
     description:
-      'Book a discovery sprint, schedule a meeting, or request a custom proposal with PixelMutiny DigiMedia. Direct founder communication and 24-hour brief turnaround.',
+      'Book a 20-minute strategy call to map your Next.js setup sprint or monthly growth retainer.',
     url: '/contact',
     siteName: 'PixelMutiny DigiMedia',
     images: [
       {
-        url: '/website-design/01-home-landing.png',
+        url: '/projects/avenor.png',
         width: 1200,
         height: 630,
         alt: 'Contact PixelMutiny DigiMedia',
@@ -24,10 +24,10 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Initiate Project Sprint — Request Proposal | PixelMutiny DigiMedia',
+    title: 'Book a Strategy Call — PixelMutiny DigiMedia',
     description:
-      'Book a discovery sprint, schedule a meeting, or request a custom proposal with PixelMutiny DigiMedia.',
-    images: ['/website-design/01-home-landing.png'],
+      'Book a 20-minute strategy call to map your Next.js setup sprint or monthly growth retainer.',
+    images: ['/projects/avenor.png'],
   },
 };
 

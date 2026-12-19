@@ -298,16 +298,14 @@ code, kbd, samp, pre, .font-mono {
   letter-spacing: 0.08em;
 }
 
-/* Accent (Highlight Yellow #FFE14D) — Highlighter on one key phrase per section */
+/* Accent highlight neutralized — clean typography per correction.md */
 .brand-highlight {
-  background-color: var(--accent);
-  color: var(--ink);
-  padding: 0.08em 0.35em;
-  border-radius: 3px;
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
   display: inline;
-  font-weight: 600;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  font-weight: inherit;
 }
 
 /* Yellow Popular Badge */
@@ -3094,6 +3092,26 @@ button:hover .bv-btn-icon,
 
 
 
+
+/* Explicit spacing & dark surface safety classes for subpages */
+.bg-\[\#0B0F19\] { background-color: #0B0F19 !important; }
+.bg-\[\#0A0F1F\] { background-color: #0A0F1F !important; }
+.bg-\[\#070A14\] { background-color: #070A14 !important; }
+.bg-\[\#060912\] { background-color: #060912 !important; }
+.bg-\[\#05070E\] { background-color: #05070E !important; }
+.bg-\[\#04060B\] { background-color: #04060B !important; }
+.bg-\[\#050B14\] { background-color: #050B14 !important; }
+.bg-\[\#F8FAFC\] { background-color: #F8FAFC !important; }
+.bg-\[\#F5F6F8\] { background-color: #F5F6F8 !important; }
+.text-slate-200 { color: #E2E8F0 !important; }
+.text-slate-400 { color: #94A3B8 !important; }
+.text-slate-600 { color: #475569 !important; }
+.text-slate-900 { color: #0F172A !important; }
+.border-slate-200 { border-color: #E2E8F0 !important; }
+.pt-28 { padding-top: 7rem; }
+.pt-32 { padding-top: 8rem; }
+.pt-\[96px\] { padding-top: 96px; }
+.whitespace-nowrap { white-space: nowrap; }
 
 /* Accessibility Utility: Screen Reader Only */
 .sr-only {

@@ -414,8 +414,8 @@ export default function ProjectShowcaseModal({
           className="flex items-center gap-1.5 p-1.5 rounded-full bg-[#0A0F1F]/92 backdrop-blur-2xl border border-white/20 text-white shadow-2xl"
         >
           {/* Monogram Badge */}
-          <div className="w-8 h-8 rounded-full bg-white text-[#0A0F1F] flex items-center justify-center font-black text-xs">
-            W.
+          <div className="w-8 h-8 rounded-full bg-white text-[#0A0F1F] flex items-center justify-center font-black text-xs whitespace-nowrap" aria-label="PixelMutiny">
+            PM
           </div>
 
           {/* Quick Anchor Buttons */}

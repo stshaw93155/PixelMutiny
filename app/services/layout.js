@@ -1,33 +1,26 @@
 export const metadata = {
-  title: 'Services & Pricing — Four Pillars & Monthly Retainers | PixelMutiny',
+  title: 'Services & Monthly Retainers — PixelMutiny DigiMedia',
   description:
-    'Explore PixelMutiny’s four growth pillars: Digital Experiences, Brand Identity, Content Production, and Performance Marketing. Fixed project packages and recurring retainers.',
+    'One-time Next.js setup sprints and predictable monthly growth retainers designed for startups and service businesses.',
   alternates: {
     canonical: '/services',
   },
   openGraph: {
-    title: 'Services & Pricing — Four Pillars & Monthly Retainers | PixelMutiny',
+    title: 'Services & Monthly Retainers — PixelMutiny DigiMedia',
     description:
-      'Explore PixelMutiny’s four growth pillars: Digital Experiences, Brand Identity, Content Production, and Performance Marketing. Fixed project packages and recurring retainers.',
+      'One-time Next.js setup sprints and predictable monthly growth retainers designed for startups and service businesses.',
     url: '/services',
     siteName: 'PixelMutiny DigiMedia',
     images: [
       {
-        url: '/website-design/01-home-landing.png',
+        url: '/projects/avenor.png',
         width: 1200,
         height: 630,
-        alt: 'PixelMutiny Services and Pricing',
+        alt: 'PixelMutiny Services and Monthly Retainers',
       },
     ],
     locale: 'en_US',
     type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Services & Pricing — Four Pillars & Monthly Retainers | PixelMutiny',
-    description:
-      'Fixed project packages and recurring monthly retainers for ambitious tech and consumer brands.',
-    images: ['/website-design/01-home-landing.png'],
   },
 };
 

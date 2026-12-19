@@ -40,7 +40,7 @@ const MENU_ITEMS = [
   {
     num: '(004)',
     title: 'UI PLAYGROUND',
-    pill: 'LABS ✦',
+    pill: 'LABS •',
     desc: 'Interactive Components, 3D & Motion Lab',
     href: '/works',
     previewImg: '/projects/flow-task.jpg',
@@ -310,8 +310,6 @@ export default function TakeoverMenu({ isOpen, onClose }) {
               {[
                 { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/gfxsumit/' },
                 { label: 'WHATSAPP', href: 'https://wa.me/919315580036?text=Hi%20Sumit%2C%20I%20would%20like%20to%20discuss%20a%20new%20project%20with%20PixelMutiny' },
-                { label: 'INSTAGRAM', href: 'https://instagram.com' },
-                { label: 'DRIBBBLE', href: 'https://dribbble.com' },
               ].map((social) => (
                 <a
                   key={social.label}

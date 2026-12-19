@@ -314,9 +314,9 @@ export default function CaseStudyView({ project, prevProject, nextProject }) {
           96px top padding, back link, category+year, large H1, 20px summary,
           full-bleed hero image (100vw, 70vh, 8% parallax), 4-column meta row
          ========================================================================= */}
-      <header className="w-full pt-28 lg:pt-32 pb-0">
+      <header className="w-full pt-[96px] lg:pt-32 pb-0">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
-          {/* ← All work link */}
+          {/* All Work link */}
           <div className="mb-6">
             <Link
               href="/works"
@@ -325,7 +325,7 @@ export default function CaseStudyView({ project, prevProject, nextProject }) {
               data-cursor="WORKS"
             >
               <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
-              <span>← All work</span>
+              <span>All Work</span>
             </Link>
           </div>
 
@@ -339,14 +339,12 @@ export default function CaseStudyView({ project, prevProject, nextProject }) {
             </span>
             {project.isConcept ? (
               <span className="px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-[#1F3FFF]/10 text-[#1F3FFF] border border-[#1F3FFF]/20">
-                Studio Concept Exploration
+                Concept Lab
               </span>
             ) : (
-              project.award && (
-                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-[#1F3FFF] text-white border border-[#1F3FFF]">
-                  {project.award}
-                </span>
-              )
+              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-[#1F3FFF] text-white border border-[#1F3FFF]">
+                Client Project
+              </span>
             )}
           </div>
 

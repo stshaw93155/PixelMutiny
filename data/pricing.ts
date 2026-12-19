@@ -120,7 +120,7 @@ export const WHO_WE_ARE = {
     'PixelMutiny DigiMedia Private Limited is a premium digital agency. We combine engineering, brand design, video production, performance media, and business automation so founders never have to juggle fragmented freelancers.',
   ethos:
     'Break the template. Built different. Every pixel has a job, and every dollar of advertising spend must be backed by conversion-engineered creative.',
-  location: 'DLF Cyber Hub Design Lab, New Delhi, India',
+  location: 'DLF Cyber Hub Design Lab, Phase 2, Sector 24, Gurugram — NCR 122002, India',
 };
 
 export const ABOUT_NAME_MEANING = {
@@ -379,7 +379,7 @@ export const FOUR_PILLARS_SERVICES: ServicePackage[] = [
     alt: 'PixelMutiny luxury brand identity design with typography guidelines and vector packaging',
     deliverables: [
       'Primary, secondary, and sub-mark vector logo suite',
-      'Curated brand colour palette & typography system',
+      'Curated brand color palette & typography system',
       'Comprehensive brand guideline book (PDF & Figma)',
       'Branded social media templates (Figma/Canva)',
       'Business cards, letterhead, stationery & vector source files',
@@ -394,7 +394,7 @@ export const FOUR_PILLARS_SERVICES: ServicePackage[] = [
         timeline: '7 to 10 business days',
         features: [
           'Primary logo and two logo variations',
-          'Brand colour palette and typography system',
+          'Brand color palette and typography system',
           'Basic brand usage guidelines sheet',
           'Business card design',
           'Social media profile and cover graphics',
@@ -558,7 +558,7 @@ export const FOUR_PILLARS_SERVICES: ServicePackage[] = [
           'Campaign setup and configuration',
           'Up to two active campaigns',
           'Basic conversion tracking setup (Pixel / CAPI verification)',
-          'Weekly optimisation and bid adjustments',
+          'Weekly optimization and bid adjustments',
           'Monthly performance report (Ad spend paid directly by client)',
         ],
       },
@@ -579,7 +579,7 @@ export const FOUR_PILLARS_SERVICES: ServicePackage[] = [
           'Campaign structure and testing plan',
           'Up to four ad creative variations per month',
           'Conversion tracking review & lead quality checks',
-          'Weekly optimisation + monthly reporting and review call',
+          'Weekly optimization + monthly reporting and review call',
         ],
       },
       {
@@ -598,7 +598,7 @@ export const FOUR_PILLARS_SERVICES: ServicePackage[] = [
           'Up to eight ad creative variations per month',
           'Landing-page conversion recommendations',
           'Conversion tracking and lead-quality review',
-          'Weekly optimisation + monthly strategy and review call',
+          'Weekly optimization + monthly strategy and review call',
         ],
       },
     ],
@@ -897,7 +897,7 @@ export const WEBSITE_BRAND_AUTOMATION_BUNDLES: ProjectBundle[] = [
     bestFor: 'New service businesses establishing their credible digital presence.',
     timeline: '2 to 3 weeks',
     deliverables: [
-      'Brand Essentials (Logo, colour palette & typography)',
+      'Brand Essentials (Logo, color palette & typography)',
       'Business website up to five pages (Next.js responsive)',
       'WhatsApp contact and lead inquiry form integration',
       'Basic on-page SEO and Google Analytics setup',
@@ -1324,3 +1324,176 @@ export function formatPrice(amount: number, currency: Currency): string {
     maximumFractionDigits: 0,
   }).format(amount);
 }
+
+// =========================================================================
+// AGENCY SINGLE SOURCE OF TRUTH & RECURRING CASHFLOW ARCHITECTURE
+// (Aligned with correction.md Sections 2, 4 & 5)
+// =========================================================================
+
+export const AGENCY_INFO = {
+  legalName: 'PixelMutiny DigiMedia Private Limited',
+  brandName: 'PixelMutiny DigiMedia',
+  shortName: 'PixelMutiny',
+  domain: 'https://pixelmutiny.com',
+  email: 'hello@pixelmutiny.com',
+  phoneDisplay: '+91 93155 80036',
+  phoneHref: 'tel:+919315580036',
+  whatsappHref: 'https://wa.me/919315580036',
+  address: 'DLF Cyber Hub Design Lab, Phase 2, Sector 24, Gurugram — NCR 122002, India',
+  addressShort: 'DLF Cyber Hub, Phase 2, Gurugram — NCR 122002',
+  hours: 'Mon – Sat · 10:00 AM – 7:00 PM IST',
+  timezone: 'India Standard Time (IST)',
+  founderName: 'Sumit',
+  founderRole: 'Founder — PixelMutiny DigiMedia',
+  founderLinkedIn: 'https://www.linkedin.com/in/gfxsumit/',
+};
+
+export interface GatewaySprint {
+  id: string;
+  slug: string;
+  name: string;
+  priceINR: number;
+  priceUSD: number;
+  timeline: string;
+  tagline: string;
+  scope: string[];
+  note?: string;
+  ctaLabel: string;
+}
+
+export const GATEWAY_SPRINTS: GatewaySprint[] = [
+  {
+    id: 'website-sprint',
+    slug: 'website-sprint',
+    name: 'Conversion Website Sprint',
+    priceINR: 49999,
+    priceUSD: 600,
+    timeline: '12–15 days',
+    tagline: 'A fast, conversion-focused Next.js website built to turn visitors into qualified inquiries.',
+    scope: [
+      'Custom Next.js site (up to 5 pages)',
+      'Mobile-first UI & responsive typography system',
+      'Technical SEO foundations & metadata',
+      'GA4 & conversion analytics setup',
+      'Deployment & launch support',
+    ],
+    note: '10% off when paired with a 3-month retainer commitment.',
+    ctaLabel: 'Book Website Sprint',
+  },
+  {
+    id: 'lead-system-sprint',
+    slug: 'lead-system-sprint',
+    name: 'Website + Lead System Sprint',
+    priceINR: 89999,
+    priceUSD: 1100,
+    timeline: '3–4 weeks',
+    tagline: 'Your custom Next.js website wired end-to-end with CRM, WhatsApp, and automated follow-ups.',
+    scope: [
+      'Everything in Conversion Website Sprint',
+      'CRM & WhatsApp lead capture integration',
+      'Booking calendar integration',
+      'Automated email follow-up sequences',
+      'End-to-end lead testing & team handover',
+    ],
+    note: '10–15% off when paired with a 3-month retainer commitment.',
+    ctaLabel: 'Book Lead System Sprint',
+  },
+];
+
+export interface MonthlyRetainerPlan {
+  id: string;
+  slug: string;
+  name: string;
+  priceINR: number;
+  priceUSD: number;
+  badge?: string;
+  isFeatured?: boolean;
+  targetClient: string;
+  tagline: string;
+  scope: string[];
+  ctaLabel: string;
+}
+
+export const MONTHLY_RETAINER_PLANS: MonthlyRetainerPlan[] = [
+  {
+    id: 'site-care',
+    slug: 'site-care',
+    name: 'Site Care & Ops',
+    priceINR: 14999,
+    priceUSD: 199,
+    targetClient: 'Every launched client',
+    tagline: 'Keep your site fast, secure, and updated without hiring internally.',
+    scope: [
+      'Vercel & uptime monitoring',
+      'Security & dependency updates',
+      'Speed & technical SEO health checks',
+      'Up to 3 hrs/month content & UI edits',
+      'Monthly analytics snapshot',
+    ],
+    ctaLabel: 'Start Site Care',
+  },
+  {
+    id: 'growth-engine',
+    slug: 'growth-engine',
+    name: 'Growth & Lead Engine',
+    priceINR: 39999,
+    priceUSD: 499,
+    badge: 'Best for ROI',
+    isFeatured: true,
+    targetClient: 'Service businesses & startups needing leads',
+    tagline: 'Turn traffic into consistent inquiries every month.',
+    scope: [
+      'Everything in Site Care & Ops',
+      '1 new landing page or funnel test/month',
+      'CRM & WhatsApp automation upkeep',
+      '4–6 ad or social creatives/month',
+      'Monthly 30-min conversion review call',
+    ],
+    ctaLabel: 'Apply for Growth Engine',
+  },
+  {
+    id: 'web-partner',
+    slug: 'web-partner',
+    name: 'Product & Web Partner',
+    priceINR: 74999,
+    priceUSD: 949,
+    targetClient: 'Funded startups & agencies',
+    tagline: 'Your dedicated design and Next.js engineering team.',
+    scope: [
+      'Async UI/UX design + Next.js/React dev queue',
+      '1 active task at a time, 48-hr updates',
+      'Ongoing conversion optimization experiments',
+      'Priority Slack & WhatsApp channel',
+      'Direct founder & senior engineer access',
+    ],
+    ctaLabel: 'Book Partner Slot',
+  },
+];
+
+export const RETAINER_FAQS: FAQItem[] = [
+  {
+    q: 'Is there a minimum commitment on retainers?',
+    a: 'Growth & Partner plans have a 3-month initial term so optimizations compound, then roll monthly with 30 days\' notice.',
+  },
+  {
+    q: 'Do unused hours roll over?',
+    a: 'No—monthly capacity is reserved for your account so turnaround stays fast and predictable.',
+  },
+  {
+    q: 'Can you handle our existing site?',
+    a: 'Yes. We run a quick audit first; if it is already modern (Next.js/React/Webflow), we can plug straight into a retainer.',
+  },
+  {
+    q: 'How do payments work?',
+    a: 'Upfront on the 1st of every month via Razorpay/UPI Autopay (India) or Stripe (international USD billing).',
+  },
+];
+
+export const PLAN_SELECT_OPTIONS = [
+  { value: 'site-care', label: 'Site Care & Ops (₹14,999/mo)' },
+  { value: 'growth-engine', label: 'Growth & Lead Engine (₹39,999/mo)' },
+  { value: 'web-partner', label: 'Product & Web Partner (₹74,999/mo)' },
+  { value: 'website-sprint', label: 'Conversion Website Sprint (₹49,999)' },
+  { value: 'lead-system-sprint', label: 'Website + Lead System Sprint (₹89,999)' },
+  { value: 'not-sure', label: 'Not sure yet — recommend a plan' },
+];
