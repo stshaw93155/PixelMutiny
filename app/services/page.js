@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import FaqAccordion from '../components/spec/FaqAccordion';
+import FaqAccordion from '../components/ui/FaqAccordion';
 import { GATEWAY_SPRINTS, MONTHLY_RETAINER_PLANS, formatPrice } from '../../data/pricing';
 
 const COMPARISON_ROWS = [

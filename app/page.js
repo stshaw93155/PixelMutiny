@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import HeroConsole from './components/druva/HeroConsole';
-import WorkloadShowcase from './components/druva/WorkloadShowcase';
+import HeroConsole from './components/site/HeroConsole';
+import WorkloadShowcase from './components/site/WorkloadShowcase';
 import { getSpecProjects } from './data/specProjects';
 import { AGENCY_INFO, GATEWAY_SPRINTS, MONTHLY_RETAINER_PLANS, formatPrice } from '../data/pricing';
 
@@ -122,7 +122,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. DRUVA-INSPIRED INTERACTIVE TABBED CAPABILITY SHOWCASE (#F4F3EE) */}
+      {/* 3. INTERACTIVE TABBED CAPABILITY SHOWCASE */}
       <section id="capabilities" className="pm-band">
         <div className="pm-container">
           <div className="pm-section-head">
@@ -199,7 +199,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. CASE STUDY SPOTLIGHT + 3-CARD GRID (Druva Customer Story Pattern on #EBEAE4) */}
+      {/* 5. CASE STUDY SPOTLIGHT + 3-CARD GRID */}
       <section className="pm-band pm-band--alt">
         <div className="pm-container">
           <div className="pm-section-head pm-section-head--split">
@@ -394,7 +394,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. SPLIT DARK CTA BANNER (Druva "Ready to see it in action?" Band) */}
+      {/* 8. SPLIT DARK CTA BANNER */}
       <section className="pm-cta-band">
         <div className="pm-container">
           <div className="pm-cta-split">

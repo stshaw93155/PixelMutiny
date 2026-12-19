@@ -1326,8 +1326,7 @@ export function formatPrice(amount: number, currency: Currency): string {
 }
 
 // =========================================================================
-// AGENCY SINGLE SOURCE OF TRUTH & RECURRING CASHFLOW ARCHITECTURE
-// (Aligned with correction.md Sections 2, 4 & 5)
+// AGENCY SINGLE SOURCE OF TRUTH & RECURRING RETAINER ARCHITECTURE
 // =========================================================================
 
 export const AGENCY_INFO = {

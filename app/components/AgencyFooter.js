@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import LiveClock from './spec/LiveClock';
+import LiveClock from './ui/LiveClock';
 import { AGENCY_INFO } from '../../data/pricing';
 
 export default function AgencyFooter() {

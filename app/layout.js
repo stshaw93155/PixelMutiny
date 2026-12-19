@@ -1,5 +1,5 @@
 import { Space_Grotesk, Inter, IBM_Plex_Mono } from 'next/font/google';
-import './druva-theme.css';
+import './theme.css';
 import GlobalShell from './components/GlobalShell';
 import { safeJsonLd } from '../lib/security';
 

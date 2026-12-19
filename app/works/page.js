@@ -1,4 +1,4 @@
-import WorkFilterGrid from '../components/druva/WorkFilterGrid';
+import WorkFilterGrid from '../components/site/WorkFilterGrid';
 import { getSpecProjects } from '../data/specProjects';
 
 export default function WorksPage() {
