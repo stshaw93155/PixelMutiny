@@ -1,38 +1,40 @@
 /* ==========================================================================
    PIXELMUTINY — ENTERPRISE PLATFORM STUDIO DESIGN SYSTEM
    Structure inspired by Druva's modular SaaS architecture.
-   Palette: PixelMutiny Warm Off-White, Obsidian Ink & Signal Orange-Red.
+   Palette: #141619 · #2C2E3A · #050A44 · #0A21C0 · #B3B4BD (+ #F1F2F6 canvas)
    Fonts: Space Grotesk (display) + Inter (body) + IBM Plex Mono (specs).
    ========================================================================== */
 
 :root {
-  /* Core Palette */
-  --pm-bg: #F4F3EE;
-  --pm-bg-alt: #EBEAE4;
-  --pm-surface: #FAF9F6;
+  /* Core Light Palette (Cool Lusion Off-White) */
+  --pm-bg: #F1F2F6;
+  --pm-bg-alt: #E6E7EE;
+  --pm-surface: #FFFFFF;
   --pm-white: #FFFFFF;
-  --pm-ink: #0B0B0C;
-  --pm-ink-soft: #55554F;
-  --pm-ink-muted: #6C6C65;
-  --pm-line: #D5D4CC;
-  --pm-line-strong: #BCBAAF;
+  --pm-ink: #141619;
+  --pm-ink-soft: #2C2E3A;
+  --pm-ink-muted: #5A5D6C;
+  --pm-line: #D4D5DE;
+  --pm-line-strong: #B3B4BD;
 
   /* Dark Surfaces */
-  --pm-dark: #0B0B0C;
-  --pm-dark-elevated: #141416;
-  --pm-dark-surface: #1A1A1D;
-  --pm-dark-ink: #F4F3EE;
-  --pm-dark-soft: #B2B1A8;
-  --pm-dark-muted: #84837A;
-  --pm-dark-line: #2A2A2D;
-  --pm-dark-line-strong: #3F3F44;
+  --pm-dark: #141619;
+  --pm-dark-elevated: #1C1F26;
+  --pm-dark-surface: #2C2E3A;
+  --pm-dark-navy: #050A44;
+  --pm-dark-ink: #F1F2F6;
+  --pm-dark-soft: #B3B4BD;
+  --pm-dark-muted: #8C8E99;
+  --pm-dark-line: #2C2E3A;
+  --pm-dark-line-strong: #434656;
 
-  /* Single Brand Accent */
-  --pm-accent: #FF4B1F;
-  --pm-accent-hover: #E63E14;
-  --pm-accent-soft: rgba(255, 75, 31, 0.1);
-  --pm-accent-border: rgba(255, 75, 31, 0.35);
-  --pm-accent-ink: #0B0B0C;
+  /* Single Brand Accent (Electric Royal Cobalt) */
+  --pm-accent: #0A21C0;
+  --pm-accent-hover: #050A44;
+  --pm-accent-on-dark: #8EA4FF;
+  --pm-accent-soft: rgba(10, 33, 192, 0.08);
+  --pm-accent-border: rgba(10, 33, 192, 0.28);
+  --pm-accent-ink: #FFFFFF;
 
   /* Status */
   --pm-success: #15803D;
@@ -230,6 +232,10 @@ textarea:focus-visible {
   color: var(--pm-dark-soft);
 }
 
+.pm-eyebrow--dark::before {
+  background-color: var(--pm-accent-on-dark);
+}
+
 .pm-h1 {
   font-family: var(--font-display);
   font-size: clamp(2.25rem, 4.8vw, 3.875rem);
@@ -331,7 +337,7 @@ textarea:focus-visible {
 .pm-tag--accent {
   background-color: var(--pm-accent-soft);
   border-color: var(--pm-accent-border);
-  color: #B9320F;
+  color: var(--pm-accent);
 }
 
 .pm-tag--dark {
@@ -403,8 +409,8 @@ textarea:focus-visible {
 }
 
 .pm-btn--ink:hover {
-  background-color: #242427;
-  border-color: #242427;
+  background-color: var(--pm-dark-navy);
+  border-color: var(--pm-dark-navy);
 }
 
 .pm-btn--outline {
@@ -449,7 +455,7 @@ textarea:focus-visible {
 }
 
 .pm-link-arrow--dark:hover {
-  color: var(--pm-accent);
+  color: var(--pm-accent-on-dark);
 }
 
 /* ==========================================================================
@@ -494,7 +500,7 @@ textarea:focus-visible {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--pm-accent);
+  background-color: var(--pm-accent-on-dark);
   flex-shrink: 0;
 }
 
@@ -517,7 +523,7 @@ textarea:focus-visible {
 }
 
 .pm-announce__link:hover {
-  color: var(--pm-accent);
+  color: var(--pm-accent-on-dark);
 }
 
 .pm-nav {
@@ -739,11 +745,11 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   HERO — Split Enterprise Command Layout on Obsidian (#0B0B0C)
+   HERO — Split Enterprise Command Layout (#141619 → #050A44)
    ========================================================================== */
 .pm-hero {
   position: relative;
-  background-color: var(--pm-dark);
+  background: linear-gradient(135deg, #141619 0%, #141619 52%, #050A44 100%);
   color: var(--pm-dark-ink);
   border-bottom: 1px solid var(--pm-dark-line);
   padding: 56px 0 64px;
@@ -863,7 +869,7 @@ textarea:focus-visible {
 .pm-console__tab.is-active {
   background-color: var(--pm-dark-surface);
   color: var(--pm-dark-ink);
-  border-color: var(--pm-accent);
+  border-color: var(--pm-accent-on-dark);
 }
 
 .pm-console__viewport {
@@ -1208,7 +1214,7 @@ textarea:focus-visible {
 .pm-flow-step__num {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--pm-accent);
+  color: var(--pm-accent-on-dark);
   font-weight: 500;
   display: block;
   margin-bottom: 14px;
@@ -1242,7 +1248,7 @@ textarea:focus-visible {
   display: grid;
   grid-template-columns: 1fr;
   gap: 28px;
-  background-color: var(--pm-dark);
+  background: linear-gradient(135deg, #141619 0%, #050A44 100%);
   color: var(--pm-dark-ink);
   border: 1px solid var(--pm-dark-line);
   border-radius: var(--pm-radius-lg);
@@ -1420,11 +1426,33 @@ textarea:focus-visible {
 
 /* Split Dark CTA Banner */
 .pm-cta-band {
-  background-color: var(--pm-dark);
+  background: linear-gradient(135deg, #050A44 0%, #0A21C0 100%);
   color: var(--pm-dark-ink);
-  border-top: 3px solid var(--pm-accent);
+  border-top: 1px solid var(--pm-dark-line);
   border-bottom: 1px solid var(--pm-dark-line);
   padding: 64px 0;
+}
+
+.pm-cta-band .pm-btn--accent {
+  background-color: #FFFFFF;
+  color: #050A44;
+  border-color: #FFFFFF;
+}
+
+.pm-cta-band .pm-btn--accent:hover {
+  background-color: #F1F2F6;
+  border-color: #F1F2F6;
+  color: #050A44;
+}
+
+.pm-cta-band .pm-btn--outline-dark {
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #FFFFFF;
+}
+
+.pm-cta-band .pm-btn--outline-dark:hover {
+  border-color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.14);
 }
 
 .pm-cta-split {
@@ -1648,7 +1676,7 @@ textarea:focus-visible {
 
 /* Subpage Dark Hero */
 .pm-page-hero {
-  background-color: var(--pm-dark);
+  background: linear-gradient(135deg, #141619 0%, #050A44 100%);
   color: var(--pm-dark-ink);
   border-bottom: 1px solid var(--pm-dark-line);
   padding: 56px 0 56px;
@@ -1795,7 +1823,7 @@ textarea:focus-visible {
 }
 
 .pm-footer__link:hover {
-  color: var(--pm-accent);
+  color: var(--pm-accent-on-dark);
 }
 
 .pm-footer__bottom {
@@ -1830,8 +1858,8 @@ textarea:focus-visible {
 }
 
 .pm-back-top:hover {
-  border-color: var(--pm-accent);
-  color: var(--pm-accent);
+  border-color: var(--pm-accent-on-dark);
+  color: var(--pm-accent-on-dark);
 }
 
 /* Reduced Motion */

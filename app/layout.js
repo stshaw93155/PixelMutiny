@@ -72,7 +72,7 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#0B0B0C',
+  themeColor: '#141619',
 };
 
 const structuredData = {
