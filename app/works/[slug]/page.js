@@ -70,22 +70,35 @@ export default async function CaseStudyPage({ params }) {
   const prevProject = PROJECTS[prevIndex];
   const nextProject = PROJECTS[nextIndex];
 
-  // Structured Data (JSON-LD CreativeWork)
+  // Structured Data (JSON-LD CreativeWork + BreadcrumbList)
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://pixelmutiny.com';
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    name: `${project.client} — ${project.title}`,
-    headline: project.title,
-    description: project.challenge,
-    image: project.heroImg,
-    creator: {
-      '@type': 'Organization',
-      name: 'PixelMutiny DigiMedia Private Limited',
-      url: 'https://pixelmutiny.com',
-    },
-    datePublished: `${project.year}-01-01`,
-    genre: project.category,
-    keywords: project.deliverables.join(', '),
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        name: `${project.client} — ${project.title}`,
+        headline: project.title,
+        description: project.challenge,
+        image: project.heroImg,
+        creator: {
+          '@type': 'Organization',
+          name: 'PixelMutiny DigiMedia Private Limited',
+          url: baseUrl,
+        },
+        datePublished: `${project.year}-01-01`,
+        genre: project.category,
+        keywords: project.deliverables.join(', '),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
+          { '@type': 'ListItem', position: 2, name: 'Work', item: `${baseUrl}/works` },
+          { '@type': 'ListItem', position: 3, name: project.client, item: `${baseUrl}/works/${slug}` },
+        ],
+      },
+    ],
   };
 
   return (

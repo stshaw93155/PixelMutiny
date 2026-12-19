@@ -1,33 +1,17 @@
 export const metadata = {
-  title: 'Selected Works (08) — PixelMutiny DigiMedia Portfolio',
+  title: 'Work & Concept Studies — PixelMutiny DigiMedia',
   description:
-    'Curated benchmark portfolio of high-converting landing pages, custom WebGL websites, 3D brand graphics, and scalable UI/UX systems engineered for high-growth tech brands.',
-  alternates: {
-    canonical: '/works',
-  },
+    'Next.js websites, SaaS dashboards, and self-initiated concept explorations built by PixelMutiny DigiMedia in Delhi NCR.',
+  alternates: { canonical: '/works' },
   openGraph: {
-    title: 'Selected Works (08) — PixelMutiny DigiMedia Portfolio',
+    title: 'Work & Concept Studies — PixelMutiny DigiMedia',
     description:
-      'Curated benchmark portfolio of high-converting landing pages, custom WebGL websites, 3D brand graphics, and scalable UI/UX systems.',
+      'Filterable archive of client builds and labeled concept projects.',
     url: '/works',
     siteName: 'PixelMutiny DigiMedia',
-    images: [
-      {
-        url: '/projects/veloce-ai.jpg',
-        width: 1200,
-        height: 675,
-        alt: 'PixelMutiny DigiMedia Selected Works Portfolio',
-      },
-    ],
+    images: [{ url: '/projects/avenor.png', width: 1200, height: 630, alt: 'PixelMutiny Work' }],
     locale: 'en_US',
     type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Selected Works (08) — PixelMutiny DigiMedia Portfolio',
-    description:
-      'Curated benchmark portfolio of high-converting landing pages, custom WebGL websites, and UI/UX systems.',
-    images: ['/projects/veloce-ai.jpg'],
   },
 };
 

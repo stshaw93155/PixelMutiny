@@ -1,273 +1,169 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, ChevronDown, Clock } from 'lucide-react';
-import { useCurrency } from '../components/useCurrency';
-import {
-  GATEWAY_SPRINTS,
-  MONTHLY_RETAINER_PLANS,
-  RETAINER_FAQS,
-  formatPrice,
-} from '../../data/pricing';
+import { SectionHeader } from '../components/spec/SpecPrimitives';
+import FaqAccordion from '../components/spec/FaqAccordion';
+import { GATEWAY_SPRINTS, MONTHLY_RETAINER_PLANS, formatPrice } from '../../data/pricing';
+
+const COMPARISON_ROWS = [
+  { label: 'Monthly fee (excl. GST)', values: ['₹14,999', '₹39,999', '₹74,999'] },
+  { label: 'Target team', values: ['Launched clients', 'Businesses needing leads', 'Funded startups & agencies'] },
+  { label: 'Uptime & dependency updates', values: ['Included', 'Included', 'Included'] },
+  { label: 'Speed & technical SEO checks', values: ['Included', 'Included', 'Included'] },
+  { label: 'Content / UI edits', values: ['Up to 3 hrs/mo', 'Included in scope', 'Async queue'] },
+  { label: 'New landing page / funnel test', values: ['—', '1 per month', 'Ongoing CRO'] },
+  { label: 'CRM & WhatsApp upkeep', values: ['—', 'Included', 'Included'] },
+  { label: 'Ad / social creatives', values: ['—', '4–6 per month', 'On request'] },
+  { label: 'Active task queue', values: ['Ticketed', 'Scheduled', '1 active, 48-hr updates'] },
+  { label: 'Communication', values: ['Email / WhatsApp', 'Monthly 30-min call', 'Priority Slack / WhatsApp'] },
+  { label: 'Minimum term', values: ['Monthly', '3 months', '3 months'] },
+];
+
+const SERVICES_FAQ = [
+  {
+    q: 'How long does a build take?',
+    a: 'Conversion Website Sprints take 12–15 days. Website + Lead System Sprints take 3–4 weeks. Timelines start once content and access are shared.',
+  },
+  {
+    q: 'Who owns the code and design files?',
+    a: 'You do. Once the final invoice is paid, the Next.js repository, Figma files, and all custom assets belong to you.',
+  },
+  {
+    q: 'Are hosting and third-party tool fees included?',
+    a: 'No. Hosting (Vercel), domain, database (Supabase), CRM, and WhatsApp API fees are billed directly to your accounts so you keep full control.',
+  },
+  {
+    q: 'How many revision rounds are included?',
+    a: 'Launch Sprints include two structured revision rounds during design and one QA pass before launch. Extra scope is quoted upfront.',
+  },
+  {
+    q: 'How do payments work?',
+    a: 'Launch Sprints are split into milestones defined in the proposal. Retainers are billed upfront on the 1st of each month via Razorpay/UPI Autopay (INR) or Stripe (USD).',
+  },
+  {
+    q: 'What do you need from us to start?',
+    a: 'Your offer details, logo and brand assets (if any), rough page copy or notes, and access to your domain and CRM accounts if you have them.',
+  },
+  {
+    q: 'Is there a minimum term on retainers? Do hours roll over?',
+    a: 'Growth & Partner plans have a 3-month initial term, then roll monthly with 30 days\' notice. Unused monthly capacity does not roll over.',
+  },
+];
 
 export default function ServicesPage() {
-  const { currency, setCurrency } = useCurrency();
-  const [openFaq, setOpenFaq] = useState(0);
-
-  const isINR = currency === 'INR';
-  const activeCurrency = isINR ? 'INR' : 'USD';
-
   return (
     <>
-      {/* DARK LUXURY HERO HEADER */}
-      <section className="pm-subpage-hero-dark">
-        <div className="pm-glow-gold pm-glow-hero" aria-hidden="true" />
-        <div className="pm-container" style={{ position: 'relative', zIndex: 2 }}>
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'flex-end',
-              justifyContent: 'space-between',
-              gap: 24,
-            }}
-          >
-            <div style={{ maxWidth: 720 }}>
-              <p className="pm-eyebrow pm-eyebrow--gold">Monthly Retainers &amp; Launch Sprints</p>
-              <h1 className="pm-h1 pm-h1--dark pm-h1--subpage">
-                Simple, transparent systems built for monthly growth.
-              </h1>
-              <p className="pm-lead pm-lead--dark" style={{ marginTop: 18 }}>
-                All prices are in {activeCurrency} ({isINR ? 'excl. applicable GST' : 'billed monthly'}). Billed monthly via Razorpay/UPI Autopay or Stripe.
-              </p>
-            </div>
-
-            <div className="pm-currency-toggle" role="group" aria-label="Display currency">
-              <button
-                type="button"
-                onClick={() => setCurrency('INR')}
-                className={`pm-currency-toggle__btn ${isINR ? 'is-active' : ''}`}
-              >
-                INR ₹
-              </button>
-              <button
-                type="button"
-                onClick={() => setCurrency('USD')}
-                className={`pm-currency-toggle__btn ${!isINR ? 'is-active' : ''}`}
-              >
-                USD $
-              </button>
-            </div>
-          </div>
+      <section className="section section--compact">
+        <div className="container">
+          <SectionHeader index="01" name="Services" meta="Sprints & retainers" />
+          <h1 className="t-h1 t-h1--inner" style={{ maxWidth: '18ch' }}>
+            Clear scope. Fixed timelines. Plain pricing.
+          </h1>
+          <p className="t-body" style={{ marginTop: 20 }}>
+            All prices are in INR, excluding applicable GST. USD billing is available for international teams via Stripe.
+          </p>
         </div>
       </section>
 
-      {/* BLOCK A: MONTHLY RETAINERS */}
-      <section id="retainers" className="pm-section pm-section--white">
-        <div className="pm-container">
-          <div className="pm-grid-3">
-            {MONTHLY_RETAINER_PLANS.map((plan) => (
-              <article
-                key={plan.id}
-                className={`pm-card ${plan.isFeatured ? 'pm-card--featured' : ''}`}
-              >
-                <div>
-                  <div className="pm-badge-row" style={{ marginBottom: 16 }}>
-                    {plan.isFeatured ? (
-                      <span className="pm-badge pm-badge--gold-solid">Most Popular</span>
-                    ) : (
-                      <span className="pm-badge pm-badge--light-muted">Monthly Plan</span>
-                    )}
-                    <span
-                      className={`pm-badge ${
-                        plan.isFeatured ? 'pm-badge--dark-glass' : 'pm-badge--light-muted'
-                      }`}
-                    >
-                      {plan.targetClient}
-                    </span>
-                  </div>
+      {/* Launch Sprints */}
+      <section id="sprints" className="section section--alt">
+        <div className="container">
+          <SectionHeader index="02" name="Launch Sprints" meta="One-time builds" />
+          <h2 className="t-h2" style={{ marginBottom: 40 }}>
+            Start with a build sprint.
+          </h2>
 
-                  <h2 className={`pm-h3 ${plan.isFeatured ? 'pm-h3--dark' : ''}`}>
-                    {plan.name}
-                  </h2>
-                  <p
-                    className={`pm-body ${plan.isFeatured ? 'pm-body--dark' : ''}`}
-                    style={{ marginTop: 8, fontSize: 14 }}
-                  >
-                    {plan.tagline}
-                  </p>
-
-                  <div className="pm-price-row">
-                    <span className="pm-price-value">
-                      {formatPrice(isINR ? plan.priceINR : plan.priceUSD, activeCurrency)}
-                    </span>
-                    <span className="pm-price-period">/ month</span>
-                  </div>
-
-                  <ul className="pm-card__list">
-                    {plan.scope.map((item) => (
-                      <li key={item} className="pm-card__list-item">
-                        <Check
-                          size={16}
-                          color={plan.isFeatured ? '#F3D58D' : '#09090B'}
-                          style={{ flexShrink: 0, marginTop: 3 }}
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div style={{ marginTop: 28 }}>
-                  <Link
-                    href={`/contact?plan=${plan.slug}`}
-                    className={`pm-btn pm-btn--full ${
-                      plan.isFeatured ? 'pm-btn--white' : 'pm-btn--ink'
-                    }`}
-                  >
-                    <span>{plan.ctaLabel}</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {/* Billing & Retention Rules */}
-          <div className="pm-rules-grid">
-            <div className="pm-rule-card">
-              <p className="pm-rule-card__title">Minimum Term</p>
-              <p className="pm-rule-card__text">
-                3-month initial commitment on Growth &amp; Partner plans; rolling monthly with 30-day notice thereafter.
-              </p>
-            </div>
-            <div className="pm-rule-card">
-              <p className="pm-rule-card__title">Auto-Debit Billing</p>
-              <p className="pm-rule-card__text">
-                Billed upfront on the 1st of each month via Razorpay Subscriptions / UPI Autopay (INR) or Stripe (USD).
-              </p>
-            </div>
-            <div className="pm-rule-card">
-              <p className="pm-rule-card__title">No Hour Rollover</p>
-              <p className="pm-rule-card__text">
-                Unused monthly capacity does not roll over, protecting delivery velocity and margins.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* BLOCK B: ONE-TIME LAUNCH SPRINTS */}
-      <section id="sprints" className="pm-section pm-section--light">
-        <div className="pm-container">
-          <div className="pm-section-head">
-            <p className="pm-eyebrow pm-eyebrow--dark-ink">One-Time Launch Sprints</p>
-            <h2 className="pm-h2">Need a new build first? Start with a launch sprint.</h2>
-            <p className="pm-lead" style={{ maxWidth: 640 }}>
-              Incentive: 10–15% off a Launch Sprint when paired with a 3-month upfront retainer commitment.
-            </p>
-          </div>
-
-          <div className="pm-grid-2">
+          <div className="offers-split">
             {GATEWAY_SPRINTS.map((sprint) => (
-              <article key={sprint.id} className="pm-card">
+              <div key={sprint.id} className="offer-col">
                 <div>
-                  <div className="pm-badge-row" style={{ marginBottom: 14 }}>
-                    <span className="pm-badge pm-badge--light-gold">
-                      <Clock size={12} aria-hidden="true" />
-                      <span>{sprint.timeline}</span>
-                    </span>
-                    <span className="pm-badge pm-badge--light-muted">One-Time Sprint</span>
-                  </div>
-
-                  <h3 className="pm-h3">{sprint.name}</h3>
-                  <p className="pm-body" style={{ marginTop: 8, fontSize: 14 }}>
+                  <p className="t-label" style={{ marginBottom: 10 }}>
+                    {sprint.timeline} · One-time
+                  </p>
+                  <h3 className="t-h3" style={{ marginBottom: 12 }}>{sprint.name}</h3>
+                  <p className="t-body" style={{ fontSize: '0.9375rem', marginBottom: 24 }}>
                     {sprint.tagline}
                   </p>
-
-                  <div className="pm-price-row">
-                    <span className="pm-price-value">
-                      {formatPrice(isINR ? sprint.priceINR : sprint.priceUSD, activeCurrency)}
-                    </span>
-                    <span className="pm-price-period">
-                      {isINR ? 'excl. GST' : 'one-time'}
-                    </span>
-                  </div>
-
-                  <ul className="pm-card__list">
+                  <ul className="plain-list">
                     {sprint.scope.map((item) => (
-                      <li key={item} className="pm-card__list-item">
-                        <Check
-                          size={16}
-                          color="#09090B"
-                          style={{ flexShrink: 0, marginTop: 3 }}
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
+                      <li key={item}>{item}</li>
                     ))}
                   </ul>
+                </div>
 
+                <div>
+                  <p className="offer-col__price" style={{ marginBottom: 8 }}>
+                    {formatPrice(sprint.priceINR, 'INR')}
+                  </p>
                   {sprint.note && (
-                    <p style={{ fontSize: 13, color: '#7A5C0E', fontWeight: 600, marginTop: 18 }}>
+                    <p className="t-label" style={{ marginBottom: 18 }}>
                       {sprint.note}
                     </p>
                   )}
-                </div>
-
-                <div style={{ marginTop: 28 }}>
-                  <Link
-                    href={`/contact?plan=${sprint.slug}`}
-                    className="pm-btn pm-btn--ink pm-btn--full"
-                  >
+                  <Link href={`/contact?plan=${sprint.slug}`} className="btn btn--primary">
                     <span>{sprint.ctaLabel}</span>
-                    <ArrowRight size={15} aria-hidden="true" />
+                    <span className="btn__arrow" aria-hidden="true">→</span>
                   </Link>
                 </div>
-              </article>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* BLOCK C: 4-QUESTION FAQ */}
-      <section className="pm-section pm-section--white pm-section--no-border">
-        <div className="pm-container">
-          <div className="pm-section-head">
-            <p className="pm-eyebrow">FAQ</p>
-            <h2 className="pm-h2">Frequently asked questions.</h2>
-          </div>
+      {/* Monthly Retainers Comparison Table */}
+      <section id="retainers" className="section">
+        <div className="container">
+          <SectionHeader index="03" name="Monthly Partner" meta="Tier comparison" />
+          <h2 className="t-h2" style={{ marginBottom: 16 }}>
+            Compare retainer tiers.
+          </h2>
+          <p className="t-body" style={{ marginBottom: 40 }}>
+            10–15% off a Launch Sprint when paired with a 3-month upfront retainer commitment.
+          </p>
 
-          <div className="pm-faq-list">
-            {RETAINER_FAQS.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={faq.q} className="pm-faq-item">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="pm-faq-item__trigger"
-                    aria-expanded={isOpen}
-                  >
-                    <span>{faq.q}</span>
-                    <ChevronDown
-                      size={18}
-                      style={{
-                        flexShrink: 0,
-                        transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                        transition: 'transform 0.2s ease',
-                        color: '#71717A',
-                      }}
-                      aria-hidden="true"
-                    />
-                  </button>
-                  {isOpen && <div className="pm-faq-item__answer">{faq.a}</div>}
-                </div>
-              );
-            })}
+          <div className="table-wrap">
+            <table className="spec-table">
+              <thead>
+                <tr>
+                  <th style={{ width: '30%' }}>Deliverable</th>
+                  {MONTHLY_RETAINER_PLANS.map((plan) => (
+                    <th key={plan.id}>{plan.name}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARISON_ROWS.map((row) => (
+                  <tr key={row.label}>
+                    <td style={{ color: 'var(--ink-soft)' }}>{row.label}</td>
+                    {row.values.map((val, idx) => (
+                      <td key={`${row.label}-${idx}`}>{val}</td>
+                    ))}
+                  </tr>
+                ))}
+                <tr>
+                  <td style={{ color: 'var(--ink-soft)' }}>Next step</td>
+                  {MONTHLY_RETAINER_PLANS.map((plan) => (
+                    <td key={plan.id}>
+                      <Link href={`/contact?plan=${plan.slug}`} className="text-link">
+                        <span>{plan.ctaLabel}</span>
+                        <span className="btn__arrow" aria-hidden="true">→</span>
+                      </Link>
+                    </td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
           </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="section section--alt section--no-border">
+        <div className="container">
+          <SectionHeader index="04" name="FAQ" meta="7 questions" />
+          <h2 className="t-h2" style={{ marginBottom: 36 }}>
+            Common questions.
+          </h2>
+          <FaqAccordion items={SERVICES_FAQ} />
         </div>
       </section>
     </>

@@ -4,112 +4,136 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
-  { label: 'Services', href: '/services' },
-  { label: 'Monthly Retainers', href: '/services#retainers' },
-  { label: 'Case Studies', href: '/works' },
-  { label: 'About', href: '/about' },
+  { num: '01', label: 'Services', href: '/services' },
+  { num: '02', label: 'Work', href: '/works' },
+  { num: '03', label: 'Process', href: '/#process' },
+  { num: '04', label: 'About', href: '/about' },
+  { num: '05', label: 'Contact', href: '/contact' },
 ];
 
 export default function HeaderHUD() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 12);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    setIsMobileOpen(false);
+    setMenuOpen(false);
   }, [pathname]);
 
-  const isLinkActive = (href) => {
-    if (href === '/services#retainers') return false;
-    if (href === '/services') return pathname === '/services';
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [menuOpen]);
+
+  const isActive = (href) => {
+    if (href === '/#process') return false;
     if (href === '/works') return pathname === '/works' || pathname?.startsWith('/works/');
     return pathname === href;
   };
 
   return (
     <>
-      <header className={`pm-header ${isScrolled ? 'is-scrolled' : ''}`}>
-        <div className="pm-container pm-header__inner">
-          <Link
-            href="/"
-            className="pm-header__brand"
-            aria-label="PixelMutiny Home"
-          >
+      <header className="site-header">
+        <div className="container site-header__inner">
+          <Link href="/" className="site-header__brand" aria-label="PixelMutiny Home">
             <Image
-              src="/img/pixelmutiny-reverse.png"
-              alt="PixelMutiny"
-              width={142}
-              height={30}
+              src="/img/logo-main.png"
+              alt="PixelMutiny DigiMedia"
+              width={136}
+              height={28}
               priority
-              className="pm-header__logo-img"
+              className="site-header__logo"
             />
           </Link>
 
-          <nav className="pm-header__nav" aria-label="Primary Navigation">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`pm-header__link ${isLinkActive(link.href) ? 'is-active' : ''}`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+          <div className="site-header__right">
+            <nav className="site-header__nav" aria-label="Primary navigation">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`site-header__link ${isActive(link.href) ? 'is-active' : ''}`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
 
-          <div className="pm-header__actions">
-            <Link
-              href="/contact"
-              className="pm-btn pm-btn--white pm-btn--sm pm-header__cta-desktop"
-            >
-              Talk to an Expert
+            <Link href="/contact" className="btn btn--primary btn--sm site-header__cta">
+              Book a call
             </Link>
 
             <button
               type="button"
-              onClick={() => setIsMobileOpen((prev) => !prev)}
-              className="pm-header__menu-btn"
-              aria-label={isMobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={isMobileOpen}
+              className="site-header__menu-btn"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={menuOpen}
             >
-              {isMobileOpen ? <X size={20} /> : <Menu size={20} />}
+              <span className="site-header__menu-line" />
+              <span className="site-header__menu-line" />
             </button>
           </div>
         </div>
       </header>
 
-      {isMobileOpen && (
-        <nav className="pm-mobile-nav" aria-label="Mobile Navigation">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setIsMobileOpen(false)}
-              className={`pm-mobile-nav__link ${isLinkActive(link.href) ? 'is-active' : ''}`}
-            >
-              {link.label}
+      {menuOpen && (
+        <div className="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+          <div className="mobile-menu__top">
+            <Link href="/" onClick={() => setMenuOpen(false)} aria-label="PixelMutiny Home">
+              <Image
+                src="/img/logo-main.png"
+                alt="PixelMutiny DigiMedia"
+                width={136}
+                height={28}
+                className="site-header__logo"
+              />
             </Link>
-          ))}
-          <div style={{ marginTop: 10 }}>
+            <button
+              type="button"
+              className="mobile-menu__close"
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close navigation menu"
+            >
+              Close
+            </button>
+          </div>
+
+          <nav className="mobile-menu__links" aria-label="Mobile navigation">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="mobile-menu__link"
+              >
+                <span className="mobile-menu__num">{link.num}</span>
+                <span>{link.label}</span>
+              </Link>
+            ))}
+          </nav>
+
+          <div>
             <Link
               href="/contact"
-              onClick={() => setIsMobileOpen(false)}
-              className="pm-btn pm-btn--white pm-btn--full"
+              onClick={() => setMenuOpen(false)}
+              className="btn btn--primary btn--full"
             >
-              Talk to an Expert
+              <span>Book a 20-min call</span>
+              <span className="btn__arrow" aria-hidden="true">→</span>
             </Link>
           </div>
-        </nav>
+        </div>
       )}
     </>
   );

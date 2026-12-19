@@ -2,394 +2,351 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import Link from 'next/link';
-import {
-  AlertCircle,
-  ArrowRight,
-  CheckCircle2,
-  Clock,
-  Loader2,
-  Mail,
-  MapPin,
-  MessageCircle,
-} from 'lucide-react';
-import { AGENCY_INFO, PLAN_SELECT_OPTIONS } from '../../data/pricing';
+import { SectionHeader } from '../components/spec/SpecPrimitives';
+import { AGENCY_INFO } from '../../data/pricing';
 
-const LEGACY_PLAN_MAP = {
-  'web-business-pro': 'website-sprint',
-  'bundle-brand-growth': 'lead-system-sprint',
-  'lead-automation-pro': 'lead-system-sprint',
-  'site-care': 'site-care',
-  'growth-engine': 'growth-engine',
-  'web-partner': 'web-partner',
-  'website-sprint': 'website-sprint',
-  'lead-system-sprint': 'lead-system-sprint',
-  'not-sure': 'not-sure',
-};
+const NEED_OPTIONS = [
+  { value: 'website-sprint', label: 'Conversion Website Sprint (₹49,999)' },
+  { value: 'lead-system-sprint', label: 'Website + Lead System Sprint (₹89,999)' },
+  { value: 'site-care', label: 'Site Care & Ops (₹14,999/mo)' },
+  { value: 'growth-engine', label: 'Growth & Lead Engine (₹39,999/mo)' },
+  { value: 'web-partner', label: 'Product & Web Partner (₹74,999/mo)' },
+  { value: 'not-sure', label: 'Not sure yet' },
+];
 
-function ContactFormInner() {
+const BUDGET_OPTIONS = [
+  'Under ₹50,000',
+  '₹50,000 – ₹1,00,000',
+  '₹1,00,000 – ₹2,50,000',
+  '₹2,50,000+',
+  'Monthly retainer',
+  'Not sure yet',
+];
+
+const TIMELINE_OPTIONS = [
+  'ASAP (2 weeks)',
+  '2–4 weeks',
+  '1–2 months',
+  'Flexible',
+];
+
+function ContactInner() {
   const searchParams = useSearchParams();
-  const planParam = searchParams.get('plan') || searchParams.get('service') || '';
-  const initialPlan = LEGACY_PLAN_MAP[planParam] || 'not-sure';
+  const planParam = searchParams.get('plan') || '';
 
-  const [formData, setFormData] = useState({
+  const [form, setForm] = useState({
     name: '',
     email: '',
     phone: '',
-    companyUrl: '',
-    plan: initialPlan,
+    need: NEED_OPTIONS.some((o) => o.value === planParam) ? planParam : 'not-sure',
+    budget: BUDGET_OPTIONS[1],
+    timeline: TIMELINE_OPTIONS[1],
     brief: '',
     website_hp: '',
   });
   const [errors, setErrors] = useState({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
-  const [submittedData, setSubmittedData] = useState(null);
+  const [submitted, setSubmitted] = useState(null);
 
   useEffect(() => {
-    const mapped = LEGACY_PLAN_MAP[planParam];
-    if (mapped) {
-      setFormData((prev) => ({ ...prev, plan: mapped }));
+    if (NEED_OPTIONS.some((o) => o.value === planParam)) {
+      setForm((prev) => ({ ...prev, need: planParam }));
     }
   }, [planParam]);
-
-  const validate = () => {
-    const nextErrors = {};
-    if (!formData.name.trim() || formData.name.trim().length < 2) {
-      nextErrors.name = 'Please enter your full name.';
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!formData.email.trim() || !emailRegex.test(formData.email.trim())) {
-      nextErrors.email = 'Please enter a valid work email address.';
-    }
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitError('');
-    if (!validate()) return;
 
-    setIsSubmitting(true);
+    const nextErrors = {};
+    if (!form.name.trim() || form.name.trim().length < 2) {
+      nextErrors.name = 'Enter your name.';
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      nextErrors.email = 'Enter a valid email address.';
+    }
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
+
+    setSubmitting(true);
     try {
-      const selectedPlan =
-        PLAN_SELECT_OPTIONS.find((opt) => opt.value === formData.plan)?.label ||
-        'Not sure yet — recommend a plan';
+      const needLabel =
+        NEED_OPTIONS.find((o) => o.value === form.need)?.label || 'Not sure yet';
 
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          phone: formData.phone.trim(),
-          companyUrl: formData.companyUrl.trim(),
-          brief: formData.brief.trim(),
-          website_hp: formData.website_hp,
-          services: [selectedPlan],
-          budget: selectedPlan,
-          timeline: 'Strategy Call',
+          name: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          brief: form.brief.trim(),
+          website_hp: form.website_hp,
+          services: [needLabel],
+          budget: form.budget,
+          timeline: form.timeline,
           currency: 'INR',
-          estimatedTotal: selectedPlan,
+          estimatedTotal: needLabel,
         }),
       });
 
       const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Could not submit your request. Please try again.');
-      }
+      if (!res.ok) throw new Error(data.error || 'Submission failed.');
 
-      setSubmittedData({
-        name: formData.name.trim(),
-        email: formData.email.trim(),
-        plan: selectedPlan,
-      });
+      setSubmitted({ name: form.name.trim(), email: form.email.trim(), needLabel });
     } catch (err) {
       setSubmitError(
-        err.message ||
-          `Submission failed. Please email us directly at ${AGENCY_INFO.email}.`
+        err.message || `Could not send. Email ${AGENCY_INFO.email} directly.`
       );
     } finally {
-      setIsSubmitting(false);
+      setSubmitting(false);
     }
   };
 
   return (
-    <>
-      <section className="pm-subpage-hero-dark">
-        <div className="pm-glow-gold pm-glow-hero" aria-hidden="true" />
-        <div className="pm-container" style={{ position: 'relative', zIndex: 2 }}>
-          <p className="pm-eyebrow pm-eyebrow--gold">Talk to an Expert</p>
-          <h1 className="pm-h1 pm-h1--dark pm-h1--subpage" style={{ maxWidth: 740 }}>
-            Let&apos;s map your next sprint or monthly retainer.
-          </h1>
-          <p className="pm-lead pm-lead--dark" style={{ marginTop: 16, maxWidth: 640 }}>
-            Share your website and goals. We reply within 24 business hours with clear next steps and a 20-minute strategy call slot.
-          </p>
-        </div>
-      </section>
+    <section className="section section--compact section--no-border" style={{ paddingBottom: 120 }}>
+      <div className="container">
+        <SectionHeader index="01" name="Contact" meta="Reply within 1 business day" />
+        <div className="contact-layout">
+          <div className="contact-layout__left">
+            <h1 className="t-h1 t-h1--inner" style={{ marginBottom: 16 }}>
+              Tell us what you&apos;re building.
+            </h1>
+            <p className="t-body" style={{ marginBottom: 32 }}>
+              20-minute call. We&apos;ll look at your current site and tell you what to fix first. We reply within 1 business day.
+            </p>
 
-      <section className="pm-section pm-section--light pm-section--no-border">
-        <div className="pm-container">
-          <div className="pm-contact-grid">
-            {/* Left Info Column */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-              <div className="pm-info-box">
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-                  <Mail size={18} color="#09090B" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
-                  <div>
-                    <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#71717A' }}>
-                      Direct Email
-                    </div>
-                    <a
-                      href={`mailto:${AGENCY_INFO.email}`}
-                      style={{ fontSize: 15, fontWeight: 600, color: '#09090B', textDecoration: 'none' }}
-                    >
-                      {AGENCY_INFO.email}
-                    </a>
-                  </div>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-                  <MessageCircle size={18} color="#059669" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
-                  <div>
-                    <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#71717A' }}>
-                      WhatsApp
-                    </div>
-                    <a
-                      href={AGENCY_INFO.whatsappHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{ fontSize: 15, fontWeight: 600, color: '#09090B', textDecoration: 'none' }}
-                    >
-                      {AGENCY_INFO.phoneDisplay}
-                    </a>
-                  </div>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-                  <MapPin size={18} color="#09090B" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
-                  <div>
-                    <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#71717A' }}>
-                      Office
-                    </div>
-                    <p style={{ fontSize: 14, color: '#09090B', margin: 0, lineHeight: 1.55 }}>
-                      {AGENCY_INFO.address}
-                    </p>
-                  </div>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-                  <Clock size={18} color="#09090B" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
-                  <div>
-                    <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#71717A' }}>
-                      Studio Hours ({AGENCY_INFO.timezone})
-                    </div>
-                    <p style={{ fontSize: 14, color: '#09090B', margin: 0 }}>
-                      {AGENCY_INFO.hours}
-                    </p>
-                  </div>
-                </div>
+            <dl className="facts-list">
+              <div className="facts-list__row">
+                <dt className="facts-list__key">Email</dt>
+                <dd className="facts-list__val">
+                  <a href={`mailto:${AGENCY_INFO.email}`} className="text-link">
+                    {AGENCY_INFO.email}
+                  </a>
+                </dd>
               </div>
-            </div>
+              <div className="facts-list__row">
+                <dt className="facts-list__key">WhatsApp</dt>
+                <dd className="facts-list__val">
+                  <a
+                    href={AGENCY_INFO.whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-link"
+                  >
+                    {AGENCY_INFO.phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+              <div className="facts-list__row">
+                <dt className="facts-list__key">Hours</dt>
+                <dd className="facts-list__val">{AGENCY_INFO.hours}</dd>
+              </div>
+              <div className="facts-list__row">
+                <dt className="facts-list__key">Booking link</dt>
+                <dd className="facts-list__val">TODO(real): Cal.com URL</dd>
+              </div>
+            </dl>
+          </div>
 
-            {/* Right Form Column — 6 Clean Fields */}
-            <div className="pm-form-card">
-              {!submittedData ? (
-                <form onSubmit={handleSubmit} className="pm-form-grid" noValidate>
-                  <input
-                    type="text"
-                    name="website_hp"
-                    value={formData.website_hp}
-                    onChange={(e) => setFormData({ ...formData, website_hp: e.target.value })}
-                    style={{ display: 'none' }}
-                    tabIndex={-1}
-                    autoComplete="off"
-                  />
+          <div className="contact-layout__right">
+            {!submitted ? (
+              <form
+                onSubmit={handleSubmit}
+                className="form-stack"
+                style={{ borderTop: '1px solid var(--line)', paddingTop: 24 }}
+                noValidate
+              >
+                <input
+                  type="text"
+                  name="website_hp"
+                  value={form.website_hp}
+                  onChange={(e) => setForm({ ...form, website_hp: e.target.value })}
+                  style={{ display: 'none' }}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
 
-                  <div className="pm-form-grid pm-form-grid--2">
-                    <div className="pm-field">
-                      <label htmlFor="contact-name" className="pm-label">
-                        Full Name *
-                      </label>
-                      <input
-                        id="contact-name"
-                        type="text"
-                        required
-                        placeholder="Aarav Mehta"
-                        value={formData.name}
-                        onChange={(e) => {
-                          setFormData({ ...formData, name: e.target.value });
-                          if (errors.name) setErrors({ ...errors, name: '' });
-                        }}
-                        className={`pm-input ${errors.name ? 'has-error' : ''}`}
-                        aria-invalid={Boolean(errors.name)}
-                      />
-                      {errors.name && <p className="pm-error-text">{errors.name}</p>}
-                    </div>
-
-                    <div className="pm-field">
-                      <label htmlFor="contact-email" className="pm-label">
-                        Work Email *
-                      </label>
-                      <input
-                        id="contact-email"
-                        type="email"
-                        required
-                        placeholder="aarav@company.com"
-                        value={formData.email}
-                        onChange={(e) => {
-                          setFormData({ ...formData, email: e.target.value });
-                          if (errors.email) setErrors({ ...errors, email: '' });
-                        }}
-                        className={`pm-input ${errors.email ? 'has-error' : ''}`}
-                        aria-invalid={Boolean(errors.email)}
-                      />
-                      {errors.email && <p className="pm-error-text">{errors.email}</p>}
-                    </div>
+                <div className="form-row-2">
+                  <div className="field">
+                    <label htmlFor="c-name" className="field__label">
+                      Name *
+                    </label>
+                    <input
+                      id="c-name"
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={(e) => {
+                        setForm({ ...form, name: e.target.value });
+                        if (errors.name) setErrors({ ...errors, name: '' });
+                      }}
+                      className={`field__control ${errors.name ? 'field__control--error' : ''}`}
+                      placeholder="Your name"
+                    />
+                    {errors.name && <p className="field__error">{errors.name}</p>}
                   </div>
 
-                  <div className="pm-form-grid pm-form-grid--2">
-                    <div className="pm-field">
-                      <label htmlFor="contact-phone" className="pm-label">
-                        Phone / WhatsApp
-                      </label>
-                      <input
-                        id="contact-phone"
-                        type="tel"
-                        placeholder="+91 98765 43210"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="pm-input"
-                      />
-                    </div>
+                  <div className="field">
+                    <label htmlFor="c-email" className="field__label">
+                      Email *
+                    </label>
+                    <input
+                      id="c-email"
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={(e) => {
+                        setForm({ ...form, email: e.target.value });
+                        if (errors.email) setErrors({ ...errors, email: '' });
+                      }}
+                      className={`field__control ${errors.email ? 'field__control--error' : ''}`}
+                      placeholder="you@company.com"
+                    />
+                    {errors.email && <p className="field__error">{errors.email}</p>}
+                  </div>
+                </div>
 
-                    <div className="pm-field">
-                      <label htmlFor="contact-url" className="pm-label">
-                        Current Website URL
-                      </label>
-                      <input
-                        id="contact-url"
-                        type="url"
-                        placeholder="https://yourcompany.com"
-                        value={formData.companyUrl}
-                        onChange={(e) => setFormData({ ...formData, companyUrl: e.target.value })}
-                        className="pm-input"
-                      />
-                    </div>
+                <div className="form-row-2">
+                  <div className="field">
+                    <label htmlFor="c-phone" className="field__label">
+                      Phone / WhatsApp
+                    </label>
+                    <input
+                      id="c-phone"
+                      type="tel"
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      className="field__control"
+                      placeholder="+91 98765 43210"
+                    />
                   </div>
 
-                  <div className="pm-field">
-                    <label htmlFor="contact-plan" className="pm-label">
-                      Plan Selection
+                  <div className="field">
+                    <label htmlFor="c-need" className="field__label">
+                      What you need
                     </label>
                     <select
-                      id="contact-plan"
-                      value={formData.plan}
-                      onChange={(e) => setFormData({ ...formData, plan: e.target.value })}
-                      className="pm-select"
+                      id="c-need"
+                      value={form.need}
+                      onChange={(e) => setForm({ ...form, need: e.target.value })}
+                      className="field__control"
                     >
-                      {PLAN_SELECT_OPTIONS.map((opt) => (
+                      {NEED_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
                           {opt.label}
                         </option>
                       ))}
                     </select>
                   </div>
+                </div>
 
-                  <div className="pm-field">
-                    <label htmlFor="contact-brief" className="pm-label">
-                      Project Details
+                <div className="form-row-2">
+                  <div className="field">
+                    <label htmlFor="c-budget" className="field__label">
+                      Budget range
                     </label>
-                    <textarea
-                      id="contact-brief"
-                      rows={4}
-                      placeholder="Tell us about your business, what isn't converting right now, and your target timeline..."
-                      value={formData.brief}
-                      onChange={(e) => setFormData({ ...formData, brief: e.target.value })}
-                      className="pm-textarea"
-                    />
-                  </div>
-
-                  {submitError && (
-                    <div className="pm-alert-error" role="alert">
-                      <AlertCircle size={18} style={{ flexShrink: 0, marginTop: 1 }} />
-                      <span>{submitError}</span>
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="pm-btn pm-btn--ink pm-btn--lg pm-btn--full"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 size={18} className="animate-spin" />
-                        <span>Submitting request...</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Request Strategy Call</span>
-                        <ArrowRight size={16} aria-hidden="true" />
-                      </>
-                    )}
-                  </button>
-                </form>
-              ) : (
-                <div style={{ textAlign: 'center', padding: '24px 8px' }}>
-                  <div
-                    style={{
-                      width: 56,
-                      height: 56,
-                      borderRadius: '50%',
-                      backgroundColor: '#ECFDF5',
-                      color: '#059669',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      marginBottom: 16,
-                    }}
-                  >
-                    <CheckCircle2 size={28} />
-                  </div>
-                  <h2 className="pm-h3">Strategy call request received</h2>
-                  <p className="pm-body" style={{ maxWidth: 420, margin: '12px auto 24px' }}>
-                    Thanks, {submittedData.name}. We&apos;ll review your details for{' '}
-                    <strong style={{ color: '#09090B' }}>{submittedData.plan}</strong> and reply to{' '}
-                    <strong style={{ color: '#09090B' }}>{submittedData.email}</strong> within 24 business hours.
-                  </p>
-                  <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
-                    <Link href="/works" className="pm-btn pm-btn--outline">
-                      Browse Selected Work
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSubmittedData(null);
-                        setFormData({
-                          name: '',
-                          email: '',
-                          phone: '',
-                          companyUrl: '',
-                          plan: 'not-sure',
-                          brief: '',
-                          website_hp: '',
-                        });
-                      }}
-                      className="pm-btn pm-btn--ghost"
+                    <select
+                      id="c-budget"
+                      value={form.budget}
+                      onChange={(e) => setForm({ ...form, budget: e.target.value })}
+                      className="field__control"
                     >
-                      Submit another inquiry
-                    </button>
+                      {BUDGET_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor="c-timeline" className="field__label">
+                      Timeline
+                    </label>
+                    <select
+                      id="c-timeline"
+                      value={form.timeline}
+                      onChange={(e) => setForm({ ...form, timeline: e.target.value })}
+                      className="field__control"
+                    >
+                      {TIMELINE_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 </div>
-              )}
-            </div>
+
+                <div className="field">
+                  <label htmlFor="c-brief" className="field__label">
+                    Project details
+                  </label>
+                  <textarea
+                    id="c-brief"
+                    rows={5}
+                    value={form.brief}
+                    onChange={(e) => setForm({ ...form, brief: e.target.value })}
+                    className="field__control"
+                    placeholder="Current URL, what isn't working, and what you want to ship."
+                  />
+                </div>
+
+                {submitError && (
+                  <p className="field__error" role="alert">
+                    {submitError}
+                  </p>
+                )}
+
+                <div>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="btn btn--primary"
+                  >
+                    <span>{submitting ? 'Sending...' : 'Send inquiry'}</span>
+                    <span className="btn__arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <div style={{ borderTop: '1px solid var(--ink)', paddingTop: 28 }}>
+                <p className="t-label t-accent" style={{ marginBottom: 12 }}>
+                  [RECEIVED]
+                </p>
+                <h2 className="t-h3" style={{ marginBottom: 12 }}>
+                  Thanks, {submitted.name}.
+                </h2>
+                <p className="t-body" style={{ marginBottom: 24 }}>
+                  We logged your request for {submitted.needLabel}. Expect a reply at {submitted.email} within 1 business day.
+                </p>
+                <button
+                  type="button"
+                  className="btn btn--secondary"
+                  onClick={() => {
+                    setSubmitted(null);
+                    setForm({
+                      name: '',
+                      email: '',
+                      phone: '',
+                      need: 'not-sure',
+                      budget: BUDGET_OPTIONS[1],
+                      timeline: TIMELINE_OPTIONS[1],
+                      brief: '',
+                      website_hp: '',
+                    });
+                  }}
+                >
+                  Send another inquiry
+                </button>
+              </div>
+            )}
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
 
@@ -397,12 +354,14 @@ export default function ContactPage() {
   return (
     <Suspense
       fallback={
-        <div className="pm-subpage-top pm-container" style={{ paddingBottom: 96 }}>
-          <p className="pm-body">Loading contact form...</p>
-        </div>
+        <section className="section section--compact section--no-border">
+          <div className="container">
+            <p className="t-label">Loading contact form...</p>
+          </div>
+        </section>
       }
     >
-      <ContactFormInner />
+      <ContactInner />
     </Suspense>
   );
 }
