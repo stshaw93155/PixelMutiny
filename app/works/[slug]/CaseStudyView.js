@@ -314,7 +314,7 @@ export default function CaseStudyView({ project, prevProject, nextProject }) {
           96px top padding, back link, category+year, large H1, 20px summary,
           full-bleed hero image (100vw, 70vh, 8% parallax), 4-column meta row
          ========================================================================= */}
-      <header className="w-full pt-[96px] lg:pt-32 pb-0">
+      <header className="w-full pt-[104px] lg:pt-32 pb-0">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
           {/* All Work link */}
           <div className="mb-6">

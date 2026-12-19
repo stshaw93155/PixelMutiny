@@ -8,8 +8,8 @@ import { Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Services', href: '/services' },
-  { label: 'Retainers', href: '/services#retainers' },
-  { label: 'Work', href: '/works' },
+  { label: 'Monthly Retainers', href: '/services#retainers' },
+  { label: 'Case Studies', href: '/works' },
   { label: 'About', href: '/about' },
 ];
 
@@ -19,9 +19,7 @@ export default function HeaderHUD() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 12);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -48,10 +46,10 @@ export default function HeaderHUD() {
             aria-label="PixelMutiny Home"
           >
             <Image
-              src="/img/logo-main.png"
+              src="/img/pixelmutiny-reverse.png"
               alt="PixelMutiny"
-              width={140}
-              height={32}
+              width={142}
+              height={30}
               priority
               className="pm-header__logo-img"
             />
@@ -72,9 +70,9 @@ export default function HeaderHUD() {
           <div className="pm-header__actions">
             <Link
               href="/contact"
-              className="pm-btn pm-btn--primary pm-btn--sm pm-header__cta-desktop"
+              className="pm-btn pm-btn--white pm-btn--sm pm-header__cta-desktop"
             >
-              Book a Strategy Call
+              Talk to an Expert
             </Link>
 
             <button
@@ -102,13 +100,13 @@ export default function HeaderHUD() {
               {link.label}
             </Link>
           ))}
-          <div style={{ marginTop: 8 }}>
+          <div style={{ marginTop: 10 }}>
             <Link
               href="/contact"
               onClick={() => setIsMobileOpen(false)}
-              className="pm-btn pm-btn--primary pm-btn--full"
+              className="pm-btn pm-btn--white pm-btn--full"
             >
-              Book a Strategy Call
+              Talk to an Expert
             </Link>
           </div>
         </nav>

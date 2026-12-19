@@ -38,16 +38,16 @@ function ProjectCard({ project }) {
           src={project.coverImg || project.heroImg}
           alt={`${project.client} — ${categoryLabel}`}
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 480px"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 560px"
           className="pm-work-card__img"
         />
       </div>
       <div className="pm-work-card__body">
         <div className="pm-badge-row">
-          <span className={`pm-badge ${isConcept ? 'pm-badge--neutral' : 'pm-badge--soft'}`}>
+          <span className={`pm-badge ${isConcept ? 'pm-badge--light-muted' : 'pm-badge--light-ink'}`}>
             {isConcept ? 'Concept Lab' : 'Client Project'}
           </span>
-          <span className="pm-badge pm-badge--neutral">{project.category}</span>
+          <span className="pm-badge pm-badge--light-muted">{project.category}</span>
         </div>
 
         <h3 className="pm-work-card__title">{project.client}</h3>
@@ -70,15 +70,16 @@ export default function WorksPage() {
   const conceptLabs = PROJECTS.filter((p) => p.isConcept);
 
   return (
-    <div className="pm-subpage-top">
-      <section className="pm-section pm-section--subtle">
-        <div className="pm-container">
-          <p className="pm-eyebrow">SELECTED WORK</p>
-          <h1 className="pm-h1" style={{ maxWidth: 720 }}>
+    <>
+      <section className="pm-subpage-hero-dark">
+        <div className="pm-glow-gold pm-glow-hero" aria-hidden="true" />
+        <div className="pm-container" style={{ position: 'relative', zIndex: 2 }}>
+          <p className="pm-eyebrow pm-eyebrow--gold">Selected Work</p>
+          <h1 className="pm-h1 pm-h1--dark pm-h1--subpage" style={{ maxWidth: 740 }}>
             Client builds and studio concept labs.
           </h1>
-          <p className="pm-lead" style={{ marginTop: 16, maxWidth: 640 }}>
-            We clearly separate real client deliveries from internal R&amp;D concept explorations—so every outcome you review is transparent.
+          <p className="pm-lead pm-lead--dark" style={{ marginTop: 16, maxWidth: 640 }}>
+            We clearly separate production client deliveries from internal R&amp;D concept explorations—so every result you see is transparent.
           </p>
 
           <div style={{ marginTop: 32 }}>
@@ -104,7 +105,9 @@ export default function WorksPage() {
         <section className="pm-section pm-section--white">
           <div className="pm-container">
             <div className="pm-section-head">
-              <p className="pm-eyebrow">CLIENT PROJECTS ({String(clientProjects.length).padStart(2, '0')})</p>
+              <p className="pm-eyebrow pm-eyebrow--dark-ink">
+                Client Projects ({String(clientProjects.length).padStart(2, '0')})
+              </p>
               <h2 className="pm-h2">Production builds delivered for clients.</h2>
             </div>
 
@@ -118,11 +121,11 @@ export default function WorksPage() {
       )}
 
       {(activeTab === 'all' || activeTab === 'concepts') && (
-        <section className="pm-section pm-section--subtle pm-section--no-border">
+        <section className="pm-section pm-section--light pm-section--no-border">
           <div className="pm-container">
             <div className="pm-section-head">
-              <p className="pm-eyebrow pm-eyebrow--muted">
-                CONCEPT LABS ({String(conceptLabs.length).padStart(2, '0')})
+              <p className="pm-eyebrow">
+                Concept Labs ({String(conceptLabs.length).padStart(2, '0')})
               </p>
               <h2 className="pm-h2">Internal R&amp;D &amp; visual explorations.</h2>
             </div>
@@ -135,6 +138,6 @@ export default function WorksPage() {
           </div>
         </section>
       )}
-    </div>
+    </>
   );
 }

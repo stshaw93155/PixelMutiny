@@ -19,10 +19,11 @@ export default function ServicesPage() {
   const activeCurrency = isINR ? 'INR' : 'USD';
 
   return (
-    <div className="pm-subpage-top">
-      {/* BLOCK A: MONTHLY RETAINERS */}
-      <section id="retainers" className="pm-section pm-section--white">
-        <div className="pm-container">
+    <>
+      {/* DARK LUXURY HERO HEADER */}
+      <section className="pm-subpage-hero-dark">
+        <div className="pm-glow-gold pm-glow-hero" aria-hidden="true" />
+        <div className="pm-container" style={{ position: 'relative', zIndex: 2 }}>
           <div
             style={{
               display: 'flex',
@@ -30,16 +31,15 @@ export default function ServicesPage() {
               alignItems: 'flex-end',
               justifyContent: 'space-between',
               gap: 24,
-              marginBottom: 48,
             }}
           >
-            <div style={{ maxWidth: 680 }}>
-              <p className="pm-eyebrow">MONTHLY RETAINERS</p>
-              <h1 className="pm-h1">
+            <div style={{ maxWidth: 720 }}>
+              <p className="pm-eyebrow pm-eyebrow--gold">Monthly Retainers &amp; Launch Sprints</p>
+              <h1 className="pm-h1 pm-h1--dark pm-h1--subpage">
                 Simple, transparent systems built for monthly growth.
               </h1>
-              <p className="pm-lead" style={{ marginTop: 16 }}>
-                All prices are in {activeCurrency} ({isINR ? 'excl. applicable GST' : 'billed monthly'}). Billed upfront on the 1st of each month via Razorpay/UPI Autopay or Stripe.
+              <p className="pm-lead pm-lead--dark" style={{ marginTop: 18 }}>
+                All prices are in {activeCurrency} ({isINR ? 'excl. applicable GST' : 'billed monthly'}). Billed monthly via Razorpay/UPI Autopay or Stripe.
               </p>
             </div>
 
@@ -60,7 +60,12 @@ export default function ServicesPage() {
               </button>
             </div>
           </div>
+        </div>
+      </section>
 
+      {/* BLOCK A: MONTHLY RETAINERS */}
+      <section id="retainers" className="pm-section pm-section--white">
+        <div className="pm-container">
           <div className="pm-grid-3">
             {MONTHLY_RETAINER_PLANS.map((plan) => (
               <article
@@ -68,15 +73,28 @@ export default function ServicesPage() {
                 className={`pm-card ${plan.isFeatured ? 'pm-card--featured' : ''}`}
               >
                 <div>
-                  <div className="pm-badge-row" style={{ marginBottom: 14 }}>
-                    {plan.badge && (
-                      <span className="pm-badge pm-badge--accent">{plan.badge}</span>
+                  <div className="pm-badge-row" style={{ marginBottom: 16 }}>
+                    {plan.isFeatured ? (
+                      <span className="pm-badge pm-badge--gold-solid">Most Popular</span>
+                    ) : (
+                      <span className="pm-badge pm-badge--light-muted">Monthly Plan</span>
                     )}
-                    <span className="pm-badge pm-badge--neutral">{plan.targetClient}</span>
+                    <span
+                      className={`pm-badge ${
+                        plan.isFeatured ? 'pm-badge--dark-glass' : 'pm-badge--light-muted'
+                      }`}
+                    >
+                      {plan.targetClient}
+                    </span>
                   </div>
 
-                  <h2 className="pm-h3">{plan.name}</h2>
-                  <p className="pm-body" style={{ marginTop: 8, fontSize: 14 }}>
+                  <h2 className={`pm-h3 ${plan.isFeatured ? 'pm-h3--dark' : ''}`}>
+                    {plan.name}
+                  </h2>
+                  <p
+                    className={`pm-body ${plan.isFeatured ? 'pm-body--dark' : ''}`}
+                    style={{ marginTop: 8, fontSize: 14 }}
+                  >
                     {plan.tagline}
                   </p>
 
@@ -92,7 +110,7 @@ export default function ServicesPage() {
                       <li key={item} className="pm-card__list-item">
                         <Check
                           size={16}
-                          color="#2563EB"
+                          color={plan.isFeatured ? '#F3D58D' : '#09090B'}
                           style={{ flexShrink: 0, marginTop: 3 }}
                           aria-hidden="true"
                         />
@@ -106,7 +124,7 @@ export default function ServicesPage() {
                   <Link
                     href={`/contact?plan=${plan.slug}`}
                     className={`pm-btn pm-btn--full ${
-                      plan.isFeatured ? 'pm-btn--primary' : 'pm-btn--outline'
+                      plan.isFeatured ? 'pm-btn--white' : 'pm-btn--ink'
                     }`}
                   >
                     <span>{plan.ctaLabel}</span>
@@ -134,21 +152,21 @@ export default function ServicesPage() {
             <div className="pm-rule-card">
               <p className="pm-rule-card__title">No Hour Rollover</p>
               <p className="pm-rule-card__text">
-                Unused monthly capacity does not roll over, protecting delivery velocity and predictable turnaround.
+                Unused monthly capacity does not roll over, protecting delivery velocity and margins.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* BLOCK B: ONE-TIME SETUP SPRINTS */}
-      <section id="sprints" className="pm-section pm-section--subtle">
+      {/* BLOCK B: ONE-TIME LAUNCH SPRINTS */}
+      <section id="sprints" className="pm-section pm-section--light">
         <div className="pm-container">
           <div className="pm-section-head">
-            <p className="pm-eyebrow">ONE-TIME SETUP SPRINTS</p>
+            <p className="pm-eyebrow pm-eyebrow--dark-ink">One-Time Launch Sprints</p>
             <h2 className="pm-h2">Need a new build first? Start with a launch sprint.</h2>
-            <p className="pm-lead" style={{ maxWidth: 620 }}>
-              Offer incentive: 10–15% off a setup sprint when paired with a 3-month upfront retainer commitment.
+            <p className="pm-lead" style={{ maxWidth: 640 }}>
+              Incentive: 10–15% off a Launch Sprint when paired with a 3-month upfront retainer commitment.
             </p>
           </div>
 
@@ -157,11 +175,11 @@ export default function ServicesPage() {
               <article key={sprint.id} className="pm-card">
                 <div>
                   <div className="pm-badge-row" style={{ marginBottom: 14 }}>
-                    <span className="pm-badge pm-badge--soft">
+                    <span className="pm-badge pm-badge--light-gold">
                       <Clock size={12} aria-hidden="true" />
                       <span>{sprint.timeline}</span>
                     </span>
-                    <span className="pm-badge pm-badge--neutral">One-Time Sprint</span>
+                    <span className="pm-badge pm-badge--light-muted">One-Time Sprint</span>
                   </div>
 
                   <h3 className="pm-h3">{sprint.name}</h3>
@@ -183,7 +201,7 @@ export default function ServicesPage() {
                       <li key={item} className="pm-card__list-item">
                         <Check
                           size={16}
-                          color="#2563EB"
+                          color="#09090B"
                           style={{ flexShrink: 0, marginTop: 3 }}
                           aria-hidden="true"
                         />
@@ -193,7 +211,7 @@ export default function ServicesPage() {
                   </ul>
 
                   {sprint.note && (
-                    <p style={{ fontSize: 13, color: '#2563EB', fontWeight: 600, marginTop: 18 }}>
+                    <p style={{ fontSize: 13, color: '#7A5C0E', fontWeight: 600, marginTop: 18 }}>
                       {sprint.note}
                     </p>
                   )}
@@ -202,7 +220,7 @@ export default function ServicesPage() {
                 <div style={{ marginTop: 28 }}>
                   <Link
                     href={`/contact?plan=${sprint.slug}`}
-                    className="pm-btn pm-btn--dark pm-btn--full"
+                    className="pm-btn pm-btn--ink pm-btn--full"
                   >
                     <span>{sprint.ctaLabel}</span>
                     <ArrowRight size={15} aria-hidden="true" />
@@ -240,7 +258,7 @@ export default function ServicesPage() {
                         flexShrink: 0,
                         transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
                         transition: 'transform 0.2s ease',
-                        color: '#64748B',
+                        color: '#71717A',
                       }}
                       aria-hidden="true"
                     />
@@ -252,6 +270,6 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

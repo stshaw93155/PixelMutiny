@@ -119,7 +119,7 @@ function ArchiveTable({ title, rows, isConcept }) {
                 <td style={{ padding: '16px', textAlign: 'right' }}>
                   <Link
                     href={`/works/${item.slug}`}
-                    className={`pm-badge ${isConcept ? 'pm-badge--neutral' : 'pm-badge--soft'}`}
+                    className={`pm-badge ${isConcept ? 'pm-badge--light-muted' : 'pm-badge--light-ink'}`}
                     style={{ textDecoration: 'none' }}
                   >
                     <span>{item.tag}</span>

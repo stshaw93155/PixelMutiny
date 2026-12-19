@@ -70,48 +70,42 @@ const PROCESS = [
 
 export default function AboutPage() {
   return (
-    <div className="pm-subpage-top">
-      {/* 01 // HERO */}
-      <section className="pm-section pm-section--white">
-        <div className="pm-container">
-          <div className="pm-hero__grid">
+    <>
+      {/* 01 // DARK LUXURY HERO */}
+      <section className="pm-subpage-hero-dark">
+        <div className="pm-glow-gold pm-glow-hero" aria-hidden="true" />
+        <div className="pm-container" style={{ position: 'relative', zIndex: 2 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: 48, alignItems: 'center' }}>
             <div>
-              <p className="pm-eyebrow">01 • ABOUT PIXELMUTINY</p>
-              <h1 className="pm-h1">
+              <p className="pm-eyebrow pm-eyebrow--gold">01 • About PixelMutiny</p>
+              <h1 className="pm-h1 pm-h1--dark pm-h1--subpage">
                 A focused web &amp; growth team built for outcomes.
               </h1>
-              <p className="pm-lead" style={{ marginTop: 18 }}>
+              <p className="pm-lead pm-lead--dark" style={{ marginTop: 18 }}>
                 {WHO_WE_ARE.summary}
               </p>
 
-              <div className="pm-hero__actions">
-                <Link href="/contact" className="pm-btn pm-btn--primary">
-                  <span>Book a Strategy Call</span>
-                  <ArrowRight size={16} aria-hidden="true" />
+              <div className="pm-hero__actions" style={{ justifyContent: 'flex-start' }}>
+                <Link href="/contact" className="pm-btn pm-btn--white">
+                  <span>Talk to an Expert</span>
+                  <ArrowRight size={15} aria-hidden="true" />
                 </Link>
-                <Link href="/works" className="pm-btn pm-btn--outline">
+                <Link href="/works" className="pm-btn pm-btn--glass">
                   View Work
                 </Link>
               </div>
             </div>
 
-            <div className="pm-browser-frame">
-              <div className="pm-browser-frame__viewport">
+            <div className="pm-hero-stage" style={{ marginTop: 0 }}>
+              <div className="pm-hero-stage__inner" style={{ aspectRatio: '16 / 10' }}>
                 <Image
                   src="/projects/avenor.png"
                   alt="Avenor Logistics client project by PixelMutiny"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 560px"
-                  className="pm-work-card__img"
+                  style={{ objectFit: 'cover', objectPosition: 'top center' }}
                 />
-              </div>
-              <div className="pm-browser-frame__badge">
-                <div>
-                  <div className="pm-browser-frame__caption">{AGENCY_INFO.legalName}</div>
-                  <div className="pm-browser-frame__sub">Gurugram, India • Global Remote</div>
-                </div>
-                <span className="pm-badge pm-badge--soft">Est. 2025</span>
               </div>
             </div>
           </div>
@@ -119,10 +113,10 @@ export default function AboutPage() {
       </section>
 
       {/* 02 // MISSION & VISION */}
-      <section className="pm-section pm-section--subtle">
+      <section className="pm-section pm-section--white">
         <div className="pm-container">
           <div className="pm-section-head">
-            <p className="pm-eyebrow">02 • PURPOSE</p>
+            <p className="pm-eyebrow pm-eyebrow--dark-ink">02 • Purpose</p>
             <h2 className="pm-h2">Built to turn websites into reliable growth systems.</h2>
           </div>
 
@@ -130,7 +124,7 @@ export default function AboutPage() {
             <div className="pm-card">
               <div>
                 <div style={{ marginBottom: 16 }}>
-                  <Target size={24} color="#2563EB" aria-hidden="true" />
+                  <Target size={24} color="#8A6B16" aria-hidden="true" />
                 </div>
                 <h3 className="pm-h3">Our Mission</h3>
                 <p className="pm-body" style={{ marginTop: 12 }}>
@@ -142,7 +136,7 @@ export default function AboutPage() {
             <div className="pm-card">
               <div>
                 <div style={{ marginBottom: 16 }}>
-                  <Compass size={24} color="#2563EB" aria-hidden="true" />
+                  <Compass size={24} color="#8A6B16" aria-hidden="true" />
                 </div>
                 <h3 className="pm-h3">Our Vision</h3>
                 <p className="pm-body" style={{ marginTop: 12 }}>
@@ -155,10 +149,10 @@ export default function AboutPage() {
       </section>
 
       {/* 03 // CORE VALUES */}
-      <section className="pm-section pm-section--white">
+      <section className="pm-section pm-section--light">
         <div className="pm-container">
           <div className="pm-section-head">
-            <p className="pm-eyebrow">03 • PRINCIPLES</p>
+            <p className="pm-eyebrow">03 • Principles</p>
             <h2 className="pm-h2">How we operate.</h2>
           </div>
 
@@ -175,10 +169,10 @@ export default function AboutPage() {
       </section>
 
       {/* 04 // PROCESS */}
-      <section className="pm-section pm-section--subtle">
+      <section className="pm-section pm-section--white">
         <div className="pm-container">
           <div className="pm-section-head">
-            <p className="pm-eyebrow">04 • PROCESS</p>
+            <p className="pm-eyebrow">04 • Process</p>
             <h2 className="pm-h2">From discovery to monthly growth.</h2>
           </div>
 
@@ -195,18 +189,18 @@ export default function AboutPage() {
       </section>
 
       {/* 05 // PROJECT ARCHIVE (CLIENT VS CONCEPT) */}
-      <section id="ledger" className="pm-section pm-section--white">
+      <section id="ledger" className="pm-section pm-section--light">
         <div className="pm-container">
-          <p className="pm-eyebrow">05 • ARCHIVE</p>
+          <p className="pm-eyebrow">05 • Archive</p>
           <AwardsTable />
         </div>
       </section>
 
       {/* 06 // FOUNDER & OFFICE HQ */}
-      <section className="pm-section pm-section--subtle pm-section--no-border">
+      <section className="pm-section pm-section--white pm-section--no-border">
         <div className="pm-container">
           <div className="pm-section-head">
-            <p className="pm-eyebrow">06 • LEADERSHIP &amp; HQ</p>
+            <p className="pm-eyebrow">06 • Leadership &amp; HQ</p>
             <h2 className="pm-h2">Direct access to the people building your site.</h2>
           </div>
 
@@ -218,7 +212,7 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <h3 className="pm-h3">{AGENCY_INFO.founderName}</h3>
-                  <p style={{ fontSize: 14, color: '#475569', margin: 0 }}>
+                  <p style={{ fontSize: 14, color: '#52525B', margin: 0 }}>
                     {AGENCY_INFO.founderRole}
                   </p>
                 </div>
@@ -240,46 +234,47 @@ export default function AboutPage() {
               </a>
             </div>
 
-            <div className="pm-card" style={{ backgroundColor: '#0B0F19', color: '#FFFFFF', borderColor: 'rgba(255,255,255,0.12)' }}>
+            <div className="pm-card pm-card--featured">
               <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-                <span className="pm-eyebrow pm-eyebrow--dark" style={{ marginBottom: 0 }}>
+                <span className="pm-eyebrow pm-eyebrow--gold" style={{ marginBottom: 0 }}>
                   Headquarters
                 </span>
-                <h3 className="pm-h3" style={{ color: '#FFFFFF' }}>
-                  {AGENCY_INFO.legalName}
-                </h3>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 14, color: '#E2E8F0' }}>
-                  <MapPin size={16} color="#60A5FA" style={{ flexShrink: 0, marginTop: 3 }} aria-hidden="true" />
+                <h3 className="pm-h3 pm-h3--dark">{AGENCY_INFO.legalName}</h3>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 14, color: '#E4E4E7' }}>
+                  <MapPin size={16} color="#F3D58D" style={{ flexShrink: 0, marginTop: 3 }} aria-hidden="true" />
                   <span>{AGENCY_INFO.address}</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14, color: '#E2E8F0' }}>
-                  <Clock size={16} color="#60A5FA" style={{ flexShrink: 0 }} aria-hidden="true" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14, color: '#E4E4E7' }}>
+                  <Clock size={16} color="#F3D58D" style={{ flexShrink: 0 }} aria-hidden="true" />
                   <span>{AGENCY_INFO.hours}</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14, color: '#94A3B8' }}>
-                  <ShieldCheck size={16} color="#34D399" style={{ flexShrink: 0 }} aria-hidden="true" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14, color: '#A1A1AA' }}>
+                  <ShieldCheck size={16} color="#6EE7B7" style={{ flexShrink: 0 }} aria-hidden="true" />
                   <span>Direct response within 24 business hours</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14, color: '#94A3B8' }}>
-                  <Zap size={16} color="#60A5FA" style={{ flexShrink: 0 }} aria-hidden="true" />
-                  <span>Serving India, US, UK, UAE &amp; APAC</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14, color: '#A1A1AA' }}>
+                  <Zap size={16} color="#F3D58D" style={{ flexShrink: 0 }} aria-hidden="true" />
+                  <span>Serving India, Middle East, Europe &amp; North America</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="pm-cta-banner" style={{ marginTop: 56 }}>
-            <h2 className="pm-h2">Ready to work with a focused team?</h2>
-            <p>
-              Book a 20-minute strategy call to review your website and map the right setup sprint or monthly growth retainer.
-            </p>
-            <Link href="/contact" className="pm-btn pm-btn--primary pm-btn--lg">
-              <span>Book Your Free Call</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+          <div className="pm-cta-banner" style={{ marginTop: 64 }}>
+            <div className="pm-glow-gold pm-glow-banner" aria-hidden="true" />
+            <div style={{ position: 'relative', zIndex: 2 }}>
+              <h2 className="pm-h2 pm-h2--dark">Ready to work with a focused team?</h2>
+              <p className="pm-lead pm-lead--dark" style={{ maxWidth: 580, margin: '16px auto 32px' }}>
+                Book a 20-minute strategy call to review your website and map the right launch sprint or monthly growth retainer.
+              </p>
+              <Link href="/contact" className="pm-btn pm-btn--white pm-btn--lg">
+                <span>Book a Strategy Call</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

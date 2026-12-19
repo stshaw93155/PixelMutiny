@@ -116,30 +116,35 @@ function ContactFormInner() {
   };
 
   return (
-    <div className="pm-subpage-top">
-      <section className="pm-section pm-section--subtle pm-section--no-border">
+    <>
+      <section className="pm-subpage-hero-dark">
+        <div className="pm-glow-gold pm-glow-hero" aria-hidden="true" />
+        <div className="pm-container" style={{ position: 'relative', zIndex: 2 }}>
+          <p className="pm-eyebrow pm-eyebrow--gold">Talk to an Expert</p>
+          <h1 className="pm-h1 pm-h1--dark pm-h1--subpage" style={{ maxWidth: 740 }}>
+            Let&apos;s map your next sprint or monthly retainer.
+          </h1>
+          <p className="pm-lead pm-lead--dark" style={{ marginTop: 16, maxWidth: 640 }}>
+            Share your website and goals. We reply within 24 business hours with clear next steps and a 20-minute strategy call slot.
+          </p>
+        </div>
+      </section>
+
+      <section className="pm-section pm-section--light pm-section--no-border">
         <div className="pm-container">
           <div className="pm-contact-grid">
             {/* Left Info Column */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-              <div>
-                <p className="pm-eyebrow">BOOK A STRATEGY CALL</p>
-                <h1 className="pm-h1">Let&apos;s map your next sprint or retainer.</h1>
-                <p className="pm-lead" style={{ marginTop: 16 }}>
-                  Share a few details about your site and goals. We reply within 24 business hours with clear next steps and a 20-minute call slot.
-                </p>
-              </div>
-
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
               <div className="pm-info-box">
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-                  <Mail size={18} color="#2563EB" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
+                  <Mail size={18} color="#09090B" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
                   <div>
-                    <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#64748B' }}>
+                    <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#71717A' }}>
                       Direct Email
                     </div>
                     <a
                       href={`mailto:${AGENCY_INFO.email}`}
-                      style={{ fontSize: 15, fontWeight: 600, color: '#0F172A', textDecoration: 'none' }}
+                      style={{ fontSize: 15, fontWeight: 600, color: '#09090B', textDecoration: 'none' }}
                     >
                       {AGENCY_INFO.email}
                     </a>
@@ -149,14 +154,14 @@ function ContactFormInner() {
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                   <MessageCircle size={18} color="#059669" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
                   <div>
-                    <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#64748B' }}>
+                    <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#71717A' }}>
                       WhatsApp
                     </div>
                     <a
                       href={AGENCY_INFO.whatsappHref}
                       target="_blank"
                       rel="noreferrer"
-                      style={{ fontSize: 15, fontWeight: 600, color: '#0F172A', textDecoration: 'none' }}
+                      style={{ fontSize: 15, fontWeight: 600, color: '#09090B', textDecoration: 'none' }}
                     >
                       {AGENCY_INFO.phoneDisplay}
                     </a>
@@ -164,24 +169,24 @@ function ContactFormInner() {
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-                  <MapPin size={18} color="#2563EB" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
+                  <MapPin size={18} color="#09090B" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
                   <div>
-                    <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#64748B' }}>
+                    <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#71717A' }}>
                       Office
                     </div>
-                    <p style={{ fontSize: 14, color: '#0F172A', margin: 0, lineHeight: 1.5 }}>
+                    <p style={{ fontSize: 14, color: '#09090B', margin: 0, lineHeight: 1.55 }}>
                       {AGENCY_INFO.address}
                     </p>
                   </div>
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-                  <Clock size={18} color="#2563EB" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
+                  <Clock size={18} color="#09090B" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
                   <div>
-                    <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#64748B' }}>
+                    <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#71717A' }}>
                       Studio Hours ({AGENCY_INFO.timezone})
                     </div>
-                    <p style={{ fontSize: 14, color: '#0F172A', margin: 0 }}>
+                    <p style={{ fontSize: 14, color: '#09090B', margin: 0 }}>
                       {AGENCY_INFO.hours}
                     </p>
                   </div>
@@ -193,7 +198,6 @@ function ContactFormInner() {
             <div className="pm-form-card">
               {!submittedData ? (
                 <form onSubmit={handleSubmit} className="pm-form-grid" noValidate>
-                  {/* Anti-spam honeypot */}
                   <input
                     type="text"
                     name="website_hp"
@@ -318,7 +322,7 @@ function ContactFormInner() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="pm-btn pm-btn--primary pm-btn--lg pm-btn--full"
+                    className="pm-btn pm-btn--ink pm-btn--lg pm-btn--full"
                   >
                     {isSubmitting ? (
                       <>
@@ -353,8 +357,8 @@ function ContactFormInner() {
                   <h2 className="pm-h3">Strategy call request received</h2>
                   <p className="pm-body" style={{ maxWidth: 420, margin: '12px auto 24px' }}>
                     Thanks, {submittedData.name}. We&apos;ll review your details for{' '}
-                    <strong style={{ color: '#0F172A' }}>{submittedData.plan}</strong> and reply to{' '}
-                    <strong style={{ color: '#0F172A' }}>{submittedData.email}</strong> within 24 business hours.
+                    <strong style={{ color: '#09090B' }}>{submittedData.plan}</strong> and reply to{' '}
+                    <strong style={{ color: '#09090B' }}>{submittedData.email}</strong> within 24 business hours.
                   </p>
                   <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
                     <Link href="/works" className="pm-btn pm-btn--outline">
@@ -385,7 +389,7 @@ function ContactFormInner() {
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }
 

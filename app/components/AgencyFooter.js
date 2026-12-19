@@ -1,22 +1,59 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUp, Mail, MessageCircle } from 'lucide-react';
+import { ArrowRight, ArrowUp, Check } from 'lucide-react';
 import { AGENCY_INFO } from '../../data/pricing';
 
 export default function AgencyFooter() {
+  const [istTime, setIstTime] = useState('');
+  const [email, setEmail] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [subscribed, setSubscribed] = useState(false);
+
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true,
+        }).format(new Date());
+        setIstTime(formatted);
+      } catch {
+        setIstTime('--:--:--');
+      }
+    };
+    updateClock();
+    const timer = setInterval(updateClock, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
   const handleBackToTop = () => {
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!email.trim() || !email.includes('@')) return;
+    setSubmitting(true);
+    setTimeout(() => {
+      setSubmitting(false);
+      setSubscribed(true);
+      setEmail('');
+    }, 350);
+  };
+
   return (
     <footer className="pm-footer">
-      <div className="pm-container pm-footer__main">
-        <div className="pm-footer__grid">
-          {/* Column 1: Brand */}
+      <div className="pm-container">
+        {/* Top Row: Brand + Signup | 2 Compact Offer Cards */}
+        <div className="pm-footer__top">
           <div>
             <Link
               href="/"
@@ -32,29 +69,92 @@ export default function AgencyFooter() {
               />
             </Link>
             <p className="pm-footer__desc">
-              High-converting Next.js websites, automated lead systems, and monthly growth retainers for ambitious brands.
+              Your web engineering and monthly growth partner—from high-converting Next.js sites to automated lead systems.
             </p>
-            <div className="pm-footer__contact-list">
-              <a
-                href={`mailto:${AGENCY_INFO.email}`}
-                className="pm-footer__contact-link"
+
+            {!subscribed ? (
+              <form onSubmit={handleSubscribe} className="pm-footer__form">
+                <label htmlFor="footer-audit-email" className="sr-only">
+                  Work email for site audit and sprint updates
+                </label>
+                <input
+                  id="footer-audit-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Work email"
+                  className="pm-footer__input"
+                />
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="pm-btn pm-btn--white pm-btn--sm"
+                >
+                  {submitting ? 'Saving...' : 'Subscribe'}
+                </button>
+              </form>
+            ) : (
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  padding: '10px 16px',
+                  borderRadius: 9999,
+                  backgroundColor: 'rgba(16, 185, 129, 0.14)',
+                  border: '1px solid rgba(16, 185, 129, 0.3)',
+                  color: '#6EE7B7',
+                  fontSize: 13,
+                  fontWeight: 600,
+                }}
               >
-                <Mail size={15} aria-hidden="true" />
-                <span>{AGENCY_INFO.email}</span>
-              </a>
-              <a
-                href={AGENCY_INFO.whatsappHref}
-                target="_blank"
-                rel="noreferrer"
-                className="pm-footer__contact-link"
-              >
-                <MessageCircle size={15} aria-hidden="true" />
-                <span>WhatsApp: {AGENCY_INFO.phoneDisplay}</span>
-              </a>
-            </div>
+                <Check size={15} aria-hidden="true" />
+                <span>Subscribed. We&apos;ll share sprint slots soon.</span>
+              </div>
+            )}
           </div>
 
-          {/* Column 2: Services */}
+          <div className="pm-footer__offer-stack">
+            <Link href="/services#sprints" className="pm-footer__offer-card">
+              <div>
+                <span className="pm-badge pm-badge--dark-glass">One-Time Build</span>
+                <p style={{ fontSize: 18, fontWeight: 700, color: '#FFFFFF', margin: '14px 0 6px' }}>
+                  Launch Sprints
+                </p>
+                <p style={{ fontSize: 13, lineHeight: 1.5, color: '#A1A1AA', margin: 0 }}>
+                  Next.js websites &amp; lead systems live in 2–4 weeks. From ₹49,999.
+                </p>
+              </div>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600, color: '#FFFFFF' }}>
+                <span>Explore sprints</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </span>
+            </Link>
+
+            <Link
+              href="/services#retainers"
+              className="pm-footer__offer-card pm-footer__offer-card--gold"
+            >
+              <div>
+                <span className="pm-badge pm-badge--gold">Recurring Growth</span>
+                <p style={{ fontSize: 18, fontWeight: 700, color: '#FFFFFF', margin: '14px 0 6px' }}>
+                  Monthly Retainers
+                </p>
+                <p style={{ fontSize: 13, lineHeight: 1.5, color: '#A1A1AA', margin: 0 }}>
+                  Care, conversion tests, automation &amp; dev iterations. From ₹14,999/mo.
+                </p>
+              </div>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600, color: '#F3D58D' }}>
+                <span>Compare plans</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </span>
+            </Link>
+          </div>
+        </div>
+
+        {/* Middle Links Row: 3 Clean Columns */}
+        <div className="pm-footer__mid">
           <div>
             <p className="pm-footer__col-title">Services</p>
             <ul className="pm-footer__links">
@@ -86,18 +186,17 @@ export default function AgencyFooter() {
             </ul>
           </div>
 
-          {/* Column 3: Agency */}
           <div>
             <p className="pm-footer__col-title">Agency</p>
             <ul className="pm-footer__links">
               <li>
-                <Link href="/about" className="pm-footer__link">
-                  About Us
+                <Link href="/works" className="pm-footer__link">
+                  Selected Work
                 </Link>
               </li>
               <li>
-                <Link href="/works" className="pm-footer__link">
-                  Selected Work
+                <Link href="/about" className="pm-footer__link">
+                  About Us
                 </Link>
               </li>
               <li>
@@ -113,35 +212,51 @@ export default function AgencyFooter() {
             </ul>
           </div>
 
-          {/* Column 4: Legal & HQ */}
           <div>
-            <p className="pm-footer__col-title">Legal &amp; HQ</p>
-            <ul className="pm-footer__links" style={{ marginBottom: 16 }}>
+            <p className="pm-footer__col-title">Direct &amp; HQ</p>
+            <ul className="pm-footer__links">
               <li>
-                <Link href="/privacy-policy" className="pm-footer__link">
-                  Privacy Policy
-                </Link>
+                <a href={`mailto:${AGENCY_INFO.email}`} className="pm-footer__link" style={{ color: '#FFFFFF' }}>
+                  {AGENCY_INFO.email}
+                </a>
               </li>
               <li>
-                <Link href="/terms-of-use" className="pm-footer__link">
-                  Terms of Use
-                </Link>
+                <a
+                  href={AGENCY_INFO.whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pm-footer__link"
+                  style={{ color: '#FFFFFF' }}
+                >
+                  {AGENCY_INFO.phoneDisplay}
+                </a>
+              </li>
+              <li style={{ fontSize: 13, lineHeight: 1.6, color: '#A1A1AA' }}>
+                {AGENCY_INFO.address}
+              </li>
+              <li style={{ fontSize: 13, color: '#A1A1AA' }}>
+                {AGENCY_INFO.hours}
               </li>
             </ul>
-            <p className="pm-footer__meta" style={{ marginBottom: 8 }}>
-              {AGENCY_INFO.address}
-            </p>
-            <p className="pm-footer__meta">{AGENCY_INFO.hours}</p>
+            <div className="pm-footer__clock" aria-live="off">
+              <span className="pm-footer__clock-dot" aria-hidden="true" />
+              <span>Delhi NCR — {istTime || 'IST'}</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Bottom Bar */}
-      <div className="pm-container">
+        {/* Bottom Legal Bar */}
         <div className="pm-footer__bottom">
-          <p className="pm-footer__copyright">
-            © 2026 {AGENCY_INFO.legalName}. All rights reserved.
-          </p>
+          <div className="pm-footer__legal">
+            <span>© 2026 {AGENCY_INFO.legalName}. All rights reserved.</span>
+            <Link href="/privacy-policy" className="pm-footer__link">
+              Privacy Policy
+            </Link>
+            <Link href="/terms-of-use" className="pm-footer__link">
+              Terms of Use
+            </Link>
+          </div>
+
           <button
             type="button"
             onClick={handleBackToTop}
