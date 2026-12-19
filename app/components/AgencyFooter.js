@@ -1,89 +1,174 @@
+'use client';
+
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import LiveClock from './spec/LiveClock';
 import { AGENCY_INFO } from '../../data/pricing';
 
 export default function AgencyFooter() {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!email.trim() || !email.includes('@')) return;
+    setSubscribed(true);
+    setEmail('');
+  };
+
+  const scrollToTop = () => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   return (
-    <footer className="site-footer">
-      <div className="container">
-        <div className="site-footer__grid">
-          {/* Column 1: Brand */}
+    <footer className="pm-footer">
+      <div className="pm-container">
+        {/* Top Brand + Inline Signup */}
+        <div className="pm-footer__top">
           <div>
-            <Link href="/" aria-label="PixelMutiny DigiMedia Home" style={{ display: 'inline-block', marginBottom: 16 }}>
+            <Link href="/" aria-label="PixelMutiny DigiMedia Home" style={{ display: 'inline-block', marginBottom: 14 }}>
               <Image
                 src="/img/pixelmutiny-reverse.png"
                 alt="PixelMutiny DigiMedia"
-                width={144}
+                width={148}
                 height={30}
-                className="site-header__logo"
+                className="pm-nav__logo"
               />
             </Link>
-            <p className="t-body t-body--dark" style={{ fontSize: '0.9375rem', maxWidth: 320 }}>
-              Next.js websites, CRM setup, and WhatsApp automation for service businesses and startups.
+            <p className="pm-body pm-body--dark" style={{ maxWidth: 420 }}>
+              Next.js websites, CRM pipelines, and WhatsApp lead automation for service businesses and startups.
             </p>
           </div>
 
-          {/* Column 2: Services */}
+          {!subscribed ? (
+            <form onSubmit={handleSubmit} className="pm-footer__signup">
+              <label htmlFor="pm-footer-email" className="sr-only">
+                Work email for sprint availability updates
+              </label>
+              <input
+                id="pm-footer-email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Work email"
+                className="pm-footer__input"
+              />
+              <button type="submit" className="pm-btn pm-btn--accent" style={{ height: 44 }}>
+                Get Updates
+              </button>
+            </form>
+          ) : (
+            <p className="pm-mono" style={{ color: 'var(--pm-success-dark)', margin: 0 }}>
+              Subscribed. Thanks for joining.
+            </p>
+          )}
+        </div>
+
+        {/* 5-Column Enterprise Sitemap */}
+        <div className="pm-footer__cols">
           <div>
-            <p className="site-footer__title">Services</p>
-            <ul className="site-footer__list">
+            <p className="pm-footer__heading">Launch Sprints</p>
+            <ul className="pm-footer__list">
               <li>
-                <Link href="/services#sprints" className="site-footer__link">
-                  Launch Sprint
+                <Link href="/services#sprints" className="pm-footer__link">
+                  Conversion Website Sprint
                 </Link>
               </li>
               <li>
-                <Link href="/services#retainers" className="site-footer__link">
-                  Monthly Partner
+                <Link href="/services#sprints" className="pm-footer__link">
+                  Website + Lead System
                 </Link>
               </li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="pm-footer__heading">Retainers</p>
+            <ul className="pm-footer__list">
               <li>
-                <Link href="/services#retainers" className="site-footer__link">
+                <Link href="/services#retainers" className="pm-footer__link">
                   Site Care &amp; Ops
                 </Link>
               </li>
               <li>
-                <Link href="/services#faq" className="site-footer__link">
-                  FAQ
+                <Link href="/services#retainers" className="pm-footer__link">
+                  Growth &amp; Lead Engine
+                </Link>
+              </li>
+              <li>
+                <Link href="/services#retainers" className="pm-footer__link">
+                  Product &amp; Web Partner
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Studio */}
           <div>
-            <p className="site-footer__title">Studio</p>
-            <ul className="site-footer__list">
+            <p className="pm-footer__heading">Solutions</p>
+            <ul className="pm-footer__list">
               <li>
-                <Link href="/works" className="site-footer__link">
-                  Work
+                <Link href="/#capabilities" className="pm-footer__link">
+                  Next.js Websites
                 </Link>
               </li>
               <li>
-                <Link href="/#process" className="site-footer__link">
-                  Process
+                <Link href="/#capabilities" className="pm-footer__link">
+                  CRM &amp; WhatsApp
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="site-footer__link">
-                  About
+                <Link href="/#capabilities" className="pm-footer__link">
+                  SaaS &amp; Dashboards
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="site-footer__link">
-                  Contact
+                <Link href="/#process" className="pm-footer__link">
+                  Delivery Process
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Contact */}
           <div>
-            <p className="site-footer__title">Contact</p>
-            <ul className="site-footer__list">
+            <p className="pm-footer__heading">Work</p>
+            <ul className="pm-footer__list">
               <li>
-                <a href={`mailto:${AGENCY_INFO.email}`} className="site-footer__link">
+                <Link href="/works" className="pm-footer__link">
+                  All Projects (08)
+                </Link>
+              </li>
+              <li>
+                <Link href="/works/avenor" className="pm-footer__link">
+                  Avenor Logistics
+                </Link>
+              </li>
+              <li>
+                <Link href="/works/flow-task" className="pm-footer__link">
+                  FlowTask
+                </Link>
+              </li>
+              <li>
+                <Link href="/works/veyra-legal" className="pm-footer__link">
+                  Veyra Legal
+                </Link>
+              </li>
+              <li>
+                <Link href="/works/morrow-house" className="pm-footer__link">
+                  Morrow House
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="pm-footer__heading">Studio &amp; Contact</p>
+            <ul className="pm-footer__list">
+              <li>
+                <a href={`mailto:${AGENCY_INFO.email}`} className="pm-footer__link">
                   {AGENCY_INFO.email}
                 </a>
               </li>
@@ -92,31 +177,47 @@ export default function AgencyFooter() {
                   href={AGENCY_INFO.whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="site-footer__link"
+                  className="pm-footer__link"
                 >
-                  WhatsApp: {AGENCY_INFO.phoneDisplay}
+                  {AGENCY_INFO.phoneDisplay}
                 </a>
               </li>
-              <li className="t-label t-label--dark" style={{ marginTop: 4 }}>
-                Delhi NCR, India
+              <li>
+                <Link href="/about" className="pm-footer__link">
+                  About Studio
+                </Link>
               </li>
-              <li className="t-label t-label--dark">
-                <LiveClock prefix="Delhi NCR · IST" />
+              <li>
+                <Link href="/privacy-policy" className="pm-footer__link">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms-of-use" className="pm-footer__link">
+                  Terms of Use
+                </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="site-footer__bottom">
-          <span>© 2026 {AGENCY_INFO.legalName}</span>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
-            <Link href="/privacy-policy" className="site-footer__link" style={{ fontSize: '0.75rem', color: 'var(--dark-soft)' }}>
-              Privacy Policy
-            </Link>
-            <Link href="/terms-of-use" className="site-footer__link" style={{ fontSize: '0.75rem', color: 'var(--dark-soft)' }}>
-              Terms of Use
-            </Link>
+        {/* Bottom Bar */}
+        <div className="pm-footer__bottom">
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 20px' }}>
+            <span>© 2026 {AGENCY_INFO.legalName}</span>
+            <span>
+              <LiveClock prefix="Delhi NCR, India · IST" />
+            </span>
           </div>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="pm-back-top"
+            aria-label="Scroll back to top"
+          >
+            <span>Back to top</span>
+            <span aria-hidden="true">↑</span>
+          </button>
         </div>
       </div>
     </footer>

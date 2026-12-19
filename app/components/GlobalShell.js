@@ -5,7 +5,7 @@ export default function GlobalShell({ children }) {
   return (
     <>
       <HeaderHUD />
-      <main className="page-main">{children}</main>
+      <main className="pm-main pm-main--with-strip">{children}</main>
       <AgencyFooter />
     </>
   );

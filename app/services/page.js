@@ -1,18 +1,17 @@
 import Link from 'next/link';
-import { SectionHeader } from '../components/spec/SpecPrimitives';
 import FaqAccordion from '../components/spec/FaqAccordion';
 import { GATEWAY_SPRINTS, MONTHLY_RETAINER_PLANS, formatPrice } from '../../data/pricing';
 
 const COMPARISON_ROWS = [
   { label: 'Monthly fee (excl. GST)', values: ['₹14,999', '₹39,999', '₹74,999'] },
-  { label: 'Target team', values: ['Launched clients', 'Businesses needing leads', 'Funded startups & agencies'] },
-  { label: 'Uptime & dependency updates', values: ['Included', 'Included', 'Included'] },
-  { label: 'Speed & technical SEO checks', values: ['Included', 'Included', 'Included'] },
+  { label: 'Best for', values: ['Launched clients', 'Businesses needing leads', 'Funded startups & agencies'] },
+  { label: 'Uptime & security updates', values: ['Included', 'Included', 'Included'] },
+  { label: 'Speed & SEO health checks', values: ['Included', 'Included', 'Included'] },
   { label: 'Content / UI edits', values: ['Up to 3 hrs/mo', 'Included in scope', 'Async queue'] },
-  { label: 'New landing page / funnel test', values: ['—', '1 per month', 'Ongoing CRO'] },
+  { label: 'New landing page / test', values: ['—', '1 per month', 'Ongoing CRO'] },
   { label: 'CRM & WhatsApp upkeep', values: ['—', 'Included', 'Included'] },
   { label: 'Ad / social creatives', values: ['—', '4–6 per month', 'On request'] },
-  { label: 'Active task queue', values: ['Ticketed', 'Scheduled', '1 active, 48-hr updates'] },
+  { label: 'Task turnaround', values: ['Ticketed', 'Scheduled', '1 active, 48-hr updates'] },
   { label: 'Communication', values: ['Email / WhatsApp', 'Monthly 30-min call', 'Priority Slack / WhatsApp'] },
   { label: 'Minimum term', values: ['Monthly', '3 months', '3 months'] },
 ];
@@ -24,11 +23,11 @@ const SERVICES_FAQ = [
   },
   {
     q: 'Who owns the code and design files?',
-    a: 'You do. Once the final invoice is paid, the Next.js repository, Figma files, and all custom assets belong to you.',
+    a: 'You do. Once the final invoice is paid, the Next.js repository, Figma files, and all custom assets transfer to you.',
   },
   {
     q: 'Are hosting and third-party tool fees included?',
-    a: 'No. Hosting (Vercel), domain, database (Supabase), CRM, and WhatsApp API fees are billed directly to your accounts so you keep full control.',
+    a: 'No. Hosting (Vercel), domain, database (Supabase), CRM, and WhatsApp API fees are billed directly to your accounts.',
   },
   {
     q: 'How many revision rounds are included?',
@@ -51,80 +50,94 @@ const SERVICES_FAQ = [
 export default function ServicesPage() {
   return (
     <>
-      <section className="section section--compact">
-        <div className="container">
-          <SectionHeader index="01" name="Services" meta="Sprints & retainers" />
-          <h1 className="t-h1 t-h1--inner" style={{ maxWidth: '18ch' }}>
+      <section className="pm-page-hero">
+        <div className="pm-container">
+          <p className="pm-eyebrow pm-eyebrow--dark">Services &amp; Pricing</p>
+          <h1 className="pm-h1 pm-h1--dark" style={{ maxWidth: '18ch' }}>
             Clear scope. Fixed timelines. Plain pricing.
           </h1>
-          <p className="t-body" style={{ marginTop: 20 }}>
-            All prices are in INR, excluding applicable GST. USD billing is available for international teams via Stripe.
+          <p className="pm-lead pm-lead--dark" style={{ marginTop: 18 }}>
+            All prices are in INR, excluding applicable GST. International teams can pay in USD via Stripe.
           </p>
+          <div className="pm-hero__actions">
+            <a href="#sprints" className="pm-btn pm-btn--accent pm-btn--sm">
+              Launch Sprints
+            </a>
+            <a href="#retainers" className="pm-btn pm-btn--outline-dark pm-btn--sm">
+              Monthly Retainers
+            </a>
+          </div>
         </div>
       </section>
 
       {/* Launch Sprints */}
-      <section id="sprints" className="section section--alt">
-        <div className="container">
-          <SectionHeader index="02" name="Launch Sprints" meta="One-time builds" />
-          <h2 className="t-h2" style={{ marginBottom: 40 }}>
-            Start with a build sprint.
-          </h2>
+      <section id="sprints" className="pm-band">
+        <div className="pm-container">
+          <div className="pm-section-head">
+            <p className="pm-eyebrow">One-Time Launch Sprints</p>
+            <h2 className="pm-h2">Start with a fixed-scope build.</h2>
+          </div>
 
-          <div className="offers-split">
-            {GATEWAY_SPRINTS.map((sprint) => (
-              <div key={sprint.id} className="offer-col">
+          <div className="pm-grid-2">
+            {GATEWAY_SPRINTS.map((sprint, idx) => (
+              <article
+                key={sprint.id}
+                className={`pm-card ${idx === 1 ? 'pm-card--accent-top' : ''}`}
+              >
                 <div>
-                  <p className="t-label" style={{ marginBottom: 10 }}>
-                    {sprint.timeline} · One-time
-                  </p>
-                  <h3 className="t-h3" style={{ marginBottom: 12 }}>{sprint.name}</h3>
-                  <p className="t-body" style={{ fontSize: '0.9375rem', marginBottom: 24 }}>
-                    {sprint.tagline}
-                  </p>
-                  <ul className="plain-list">
+                  <div className="pm-tags" style={{ marginBottom: 14 }}>
+                    <span className="pm-tag">{sprint.timeline}</span>
+                    <span className="pm-tag">One-Time</span>
+                  </div>
+                  <h3 className="pm-h3" style={{ marginBottom: 10 }}>{sprint.name}</h3>
+                  <p className="pm-body">{sprint.tagline}</p>
+
+                  <ul className="pm-checklist">
                     {sprint.scope.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={item}>
+                        <span className="pm-checklist__mark" aria-hidden="true">+</span>
+                        <span>{item}</span>
+                      </li>
                     ))}
                   </ul>
                 </div>
 
                 <div>
-                  <p className="offer-col__price" style={{ marginBottom: 8 }}>
+                  <p style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 700, margin: '0 0 6px', color: 'var(--pm-ink)' }}>
                     {formatPrice(sprint.priceINR, 'INR')}
                   </p>
                   {sprint.note && (
-                    <p className="t-label" style={{ marginBottom: 18 }}>
+                    <p className="pm-mono" style={{ color: 'var(--pm-ink-soft)', margin: '0 0 18px' }}>
                       {sprint.note}
                     </p>
                   )}
-                  <Link href={`/contact?plan=${sprint.slug}`} className="btn btn--primary">
+                  <Link href={`/contact?plan=${sprint.slug}`} className="pm-btn pm-btn--accent pm-btn--full">
                     <span>{sprint.ctaLabel}</span>
-                    <span className="btn__arrow" aria-hidden="true">→</span>
+                    <span className="pm-btn__arrow" aria-hidden="true">→</span>
                   </Link>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Monthly Retainers Comparison Table */}
-      <section id="retainers" className="section">
-        <div className="container">
-          <SectionHeader index="03" name="Monthly Partner" meta="Tier comparison" />
-          <h2 className="t-h2" style={{ marginBottom: 16 }}>
-            Compare retainer tiers.
-          </h2>
-          <p className="t-body" style={{ marginBottom: 40 }}>
-            10–15% off a Launch Sprint when paired with a 3-month upfront retainer commitment.
-          </p>
+      {/* Monthly Retainers Table */}
+      <section id="retainers" className="pm-band pm-band--alt">
+        <div className="pm-container">
+          <div className="pm-section-head">
+            <p className="pm-eyebrow">Monthly Partner Retainers</p>
+            <h2 className="pm-h2">Compare monthly plans.</h2>
+            <p className="pm-lead">
+              Offer 10–15% off a Launch Sprint when paired with a 3-month upfront retainer commitment.
+            </p>
+          </div>
 
-          <div className="table-wrap">
-            <table className="spec-table">
+          <div className="pm-table-wrap">
+            <table className="pm-table">
               <thead>
                 <tr>
-                  <th style={{ width: '30%' }}>Deliverable</th>
+                  <th style={{ width: '28%' }}>Deliverable</th>
                   {MONTHLY_RETAINER_PLANS.map((plan) => (
                     <th key={plan.id}>{plan.name}</th>
                   ))}
@@ -133,19 +146,19 @@ export default function ServicesPage() {
               <tbody>
                 {COMPARISON_ROWS.map((row) => (
                   <tr key={row.label}>
-                    <td style={{ color: 'var(--ink-soft)' }}>{row.label}</td>
+                    <td style={{ color: 'var(--pm-ink-soft)' }}>{row.label}</td>
                     {row.values.map((val, idx) => (
                       <td key={`${row.label}-${idx}`}>{val}</td>
                     ))}
                   </tr>
                 ))}
                 <tr>
-                  <td style={{ color: 'var(--ink-soft)' }}>Next step</td>
+                  <td style={{ color: 'var(--pm-ink-soft)' }}>Next step</td>
                   {MONTHLY_RETAINER_PLANS.map((plan) => (
                     <td key={plan.id}>
-                      <Link href={`/contact?plan=${plan.slug}`} className="text-link">
+                      <Link href={`/contact?plan=${plan.slug}`} className="pm-link-arrow">
                         <span>{plan.ctaLabel}</span>
-                        <span className="btn__arrow" aria-hidden="true">→</span>
+                        <span className="pm-btn__arrow" aria-hidden="true">→</span>
                       </Link>
                     </td>
                   ))}
@@ -157,13 +170,16 @@ export default function ServicesPage() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="section section--alt section--no-border">
-        <div className="container">
-          <SectionHeader index="04" name="FAQ" meta="7 questions" />
-          <h2 className="t-h2" style={{ marginBottom: 36 }}>
-            Common questions.
-          </h2>
-          <FaqAccordion items={SERVICES_FAQ} />
+      <section id="faq" className="pm-band pm-band--surface pm-band--flush">
+        <div className="pm-container">
+          <div className="pm-section-head">
+            <p className="pm-eyebrow">FAQ</p>
+            <h2 className="pm-h2">Common questions.</h2>
+          </div>
+
+          <div className="pm-accordion">
+            <FaqAccordion items={SERVICES_FAQ} />
+          </div>
         </div>
       </section>
     </>

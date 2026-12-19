@@ -1,140 +1,297 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import LiveClock from './spec/LiveClock';
+import { AGENCY_INFO } from '../../data/pricing';
 
-const NAV_LINKS = [
-  { num: '01', label: 'Services', href: '/services' },
-  { num: '02', label: 'Work', href: '/works' },
-  { num: '03', label: 'Process', href: '/#process' },
-  { num: '04', label: 'About', href: '/about' },
-  { num: '05', label: 'Contact', href: '/contact' },
+const SERVICES_DROPDOWN = [
+  {
+    title: 'Launch Sprints',
+    desc: 'Fixed-scope Next.js sites live in 2–4 weeks. From ₹49,999.',
+    href: '/services#sprints',
+  },
+  {
+    title: 'Monthly Retainers',
+    desc: 'Site care, landing page tests, CRM upkeep. From ₹14,999/mo.',
+    href: '/services#retainers',
+  },
+  {
+    title: 'CRM & WhatsApp Automation',
+    desc: 'Lead routing, booking calendars, and email follow-ups.',
+    href: '/contact?plan=lead-system-sprint',
+  },
+  {
+    title: 'Compare Plans & FAQ',
+    desc: 'Full tier table, ownership terms, and billing details.',
+    href: '/services#faq',
+  },
+];
+
+const WORK_DROPDOWN = [
+  {
+    title: 'All Work (08)',
+    desc: 'Filterable index of client projects and concept studies.',
+    href: '/works',
+  },
+  {
+    title: 'Avenor Logistics',
+    desc: 'Operations dashboard & dispatch routing platform.',
+    href: '/works/avenor',
+  },
+  {
+    title: 'FlowTask',
+    desc: 'Kanban workspace & sprint tracking SaaS app.',
+    href: '/works/flow-task',
+  },
+  {
+    title: 'Veyra Legal',
+    desc: 'Corporate advisory site & practice directories.',
+    href: '/works/veyra-legal',
+  },
 ];
 
 export default function HeaderHUD() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const navRef = useRef(null);
 
   useEffect(() => {
-    setMenuOpen(false);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setOpenDropdown(null);
+    setMobileOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!menuOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     const onKey = (e) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setOpenDropdown(null);
+        setMobileOpen(false);
+      }
+    };
+    const onClickOutside = (e) => {
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setOpenDropdown(null);
+      }
     };
     window.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onClickOutside);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onClickOutside);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = prev;
-      window.removeEventListener('keydown', onKey);
     };
-  }, [menuOpen]);
+  }, [mobileOpen]);
 
-  const isActive = (href) => {
-    if (href === '/#process') return false;
-    if (href === '/works') return pathname === '/works' || pathname?.startsWith('/works/');
-    return pathname === href;
+  const toggleDropdown = (key) => {
+    setOpenDropdown((prev) => (prev === key ? null : key));
   };
 
   return (
-    <>
-      <header className="site-header">
-        <div className="container site-header__inner">
-          <Link href="/" className="site-header__brand" aria-label="PixelMutiny Home">
+    <div className="pm-header-wrap" ref={navRef}>
+      {/* Top Dark Announcement Strip */}
+      <div className="pm-announce">
+        <div className="pm-container pm-announce__inner">
+          <span className="pm-announce__left">
+            <span className="pm-announce__dot" aria-hidden="true" />
+            <span>Next.js websites &amp; lead automation · Fixed-scope sprints in 2–4 weeks</span>
+          </span>
+          <span className="pm-announce__right">
+            <LiveClock prefix="Delhi NCR, IST" />
+            <span aria-hidden="true">|</span>
+            <Link href="/contact" className="pm-announce__link">
+              Book a 20-min call →
+            </Link>
+          </span>
+        </div>
+      </div>
+
+      {/* Main Sticky Navigation Bar */}
+      <header className={`pm-nav ${scrolled ? 'is-scrolled' : ''}`}>
+        <div className="pm-container pm-nav__inner">
+          <Link href="/" className="pm-nav__brand" aria-label="PixelMutiny DigiMedia Home">
             <Image
               src="/img/logo-main.png"
               alt="PixelMutiny DigiMedia"
-              width={136}
+              width={138}
               height={28}
               priority
-              className="site-header__logo"
+              className="pm-nav__logo"
             />
           </Link>
 
-          <div className="site-header__right">
-            <nav className="site-header__nav" aria-label="Primary navigation">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`site-header__link ${isActive(link.href) ? 'is-active' : ''}`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
+          <nav className="pm-nav__menu" aria-label="Primary navigation">
+            {/* Services Dropdown */}
+            <div className="pm-nav__item">
+              <button
+                type="button"
+                className={`pm-nav__trigger ${pathname === '/services' ? 'is-active' : ''}`}
+                aria-expanded={openDropdown === 'services'}
+                aria-controls="dropdown-services"
+                onClick={() => toggleDropdown('services')}
+              >
+                <span>Services</span>
+                <span className="pm-nav__caret" aria-hidden="true">▾</span>
+              </button>
+              {openDropdown === 'services' && (
+                <div id="dropdown-services" className="pm-dropdown" role="menu">
+                  {SERVICES_DROPDOWN.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      role="menuitem"
+                      className="pm-dropdown__link"
+                      onClick={() => setOpenDropdown(null)}
+                    >
+                      <span className="pm-dropdown__title">{item.title}</span>
+                      <span className="pm-dropdown__desc">{item.desc}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
 
-            <Link href="/contact" className="btn btn--primary btn--sm site-header__cta">
-              Book a call
+            {/* Work Dropdown */}
+            <div className="pm-nav__item">
+              <button
+                type="button"
+                className={`pm-nav__trigger ${pathname?.startsWith('/works') ? 'is-active' : ''}`}
+                aria-expanded={openDropdown === 'work'}
+                aria-controls="dropdown-work"
+                onClick={() => toggleDropdown('work')}
+              >
+                <span>Work</span>
+                <span className="pm-nav__caret" aria-hidden="true">▾</span>
+              </button>
+              {openDropdown === 'work' && (
+                <div id="dropdown-work" className="pm-dropdown" role="menu">
+                  {WORK_DROPDOWN.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      role="menuitem"
+                      className="pm-dropdown__link"
+                      onClick={() => setOpenDropdown(null)}
+                    >
+                      <span className="pm-dropdown__title">{item.title}</span>
+                      <span className="pm-dropdown__desc">{item.desc}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <Link href="/#process" className="pm-nav__trigger">
+              Process
+            </Link>
+
+            <Link
+              href="/about"
+              className={`pm-nav__trigger ${pathname === '/about' ? 'is-active' : ''}`}
+            >
+              About
+            </Link>
+
+            <Link
+              href="/contact"
+              className={`pm-nav__trigger ${pathname === '/contact' ? 'is-active' : ''}`}
+            >
+              Contact
+            </Link>
+          </nav>
+
+          <div className="pm-nav__actions">
+            <a
+              href={AGENCY_INFO.whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              className="pm-nav__wa"
+            >
+              WhatsApp ↗
+            </a>
+
+            <Link href="/contact" className="pm-btn pm-btn--accent pm-btn--sm pm-nav__desktop-action">
+              Book a Call
             </Link>
 
             <button
               type="button"
-              className="site-header__menu-btn"
-              onClick={() => setMenuOpen(true)}
-              aria-label="Open navigation menu"
-              aria-expanded={menuOpen}
+              className="pm-nav__mobile-btn"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
             >
-              <span className="site-header__menu-line" />
-              <span className="site-header__menu-line" />
+              <span className="pm-nav__mobile-bar" />
+              <span className="pm-nav__mobile-bar" />
             </button>
           </div>
         </div>
       </header>
 
-      {menuOpen && (
-        <div className="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
-          <div className="mobile-menu__top">
-            <Link href="/" onClick={() => setMenuOpen(false)} aria-label="PixelMutiny Home">
-              <Image
-                src="/img/logo-main.png"
-                alt="PixelMutiny DigiMedia"
-                width={136}
-                height={28}
-                className="site-header__logo"
-              />
+      {/* Mobile Full Drawer */}
+      {mobileOpen && (
+        <div className="pm-mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu">
+          <nav className="pm-mobile-drawer__group" aria-label="Mobile navigation">
+            <Link href="/services" className="pm-mobile-drawer__link" onClick={() => setMobileOpen(false)}>
+              <span>Services &amp; Retainers</span>
+              <span aria-hidden="true">→</span>
             </Link>
-            <button
-              type="button"
-              className="mobile-menu__close"
-              onClick={() => setMenuOpen(false)}
-              aria-label="Close navigation menu"
-            >
-              Close
-            </button>
-          </div>
-
-          <nav className="mobile-menu__links" aria-label="Mobile navigation">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="mobile-menu__link"
-              >
-                <span className="mobile-menu__num">{link.num}</span>
-                <span>{link.label}</span>
-              </Link>
-            ))}
+            <Link href="/services#sprints" className="pm-mobile-drawer__link" onClick={() => setMobileOpen(false)}>
+              <span>Launch Sprints</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/works" className="pm-mobile-drawer__link" onClick={() => setMobileOpen(false)}>
+              <span>Work &amp; Case Studies</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/#process" className="pm-mobile-drawer__link" onClick={() => setMobileOpen(false)}>
+              <span>Process</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/about" className="pm-mobile-drawer__link" onClick={() => setMobileOpen(false)}>
+              <span>About</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/contact" className="pm-mobile-drawer__link" onClick={() => setMobileOpen(false)}>
+              <span>Contact</span>
+              <span aria-hidden="true">→</span>
+            </Link>
           </nav>
 
-          <div>
-            <Link
-              href="/contact"
-              onClick={() => setMenuOpen(false)}
-              className="btn btn--primary btn--full"
-            >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <Link href="/contact" className="pm-btn pm-btn--accent pm-btn--full" onClick={() => setMobileOpen(false)}>
               <span>Book a 20-min call</span>
-              <span className="btn__arrow" aria-hidden="true">→</span>
+              <span className="pm-btn__arrow" aria-hidden="true">→</span>
             </Link>
+            <a
+              href={AGENCY_INFO.whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              className="pm-btn pm-btn--outline pm-btn--full"
+            >
+              Message on WhatsApp ↗
+            </a>
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }
