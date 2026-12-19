@@ -315,7 +315,7 @@ export default function TakeoverMenu({ isOpen, onClose }) {
                   key={social.label}
                   href={social.href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="px-3 py-1.5 rounded-full border border-[var(--hairline)] bg-[#EDECE8] hover:bg-[#0A0A0C] hover:text-white transition-all flex items-center gap-1 font-medium"
                 >
                   <span>{social.label}</span>

@@ -119,7 +119,7 @@ function ContactInner() {
                 <div className="pm-facts__row">
                   <dt className="pm-facts__key">WhatsApp</dt>
                   <dd style={{ margin: 0 }}>
-                    <a href={AGENCY_INFO.whatsappHref} target="_blank" rel="noreferrer" className="pm-link-arrow" style={{ fontSize: '0.9rem' }}>
+                    <a href={AGENCY_INFO.whatsappHref} target="_blank" rel="noopener noreferrer" className="pm-link-arrow" style={{ fontSize: '0.9rem' }}>
                       {AGENCY_INFO.phoneDisplay}
                     </a>
                   </dd>

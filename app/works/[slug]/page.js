@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { PROJECTS } from '../../data/projects';
+import { safeJsonLd } from '../../../lib/security';
 import CaseStudyView from './CaseStudyView';
 
 export async function generateStaticParams() {
@@ -105,7 +106,7 @@ export default async function CaseStudyPage({ params }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <CaseStudyView
         project={project}

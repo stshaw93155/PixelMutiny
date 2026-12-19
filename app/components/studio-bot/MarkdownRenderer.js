@@ -9,9 +9,26 @@ import React from 'react';
  * links, and paragraphs while respecting line breaks and spacing.
  */
 
-// Helper to parse inline elements (bold, italic, code, links)
-function parseInline(text, keyPrefix = '') {
+function sanitizeHref(raw) {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    if (['http:', 'https:', 'mailto:'].includes(parsed.protocol)) {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+// Helper to parse inline elements (bold, italic, code, links) with recursion guard
+function parseInline(text, keyPrefix = '', depth = 0) {
   if (!text || typeof text !== 'string') return null;
+  if (depth > 4) return text;
 
   // Tokenize regex for inline elements:
   // 1. Links: [label](url)
@@ -40,11 +57,12 @@ function parseInline(text, keyPrefix = '') {
     if (matchedStr.startsWith('[') && matchedStr.includes('](')) {
       // Markdown link [text](url)
       const linkMatch = matchedStr.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-      if (linkMatch) {
+      const safeTarget = linkMatch ? sanitizeHref(linkMatch[2]) : null;
+      if (linkMatch && safeTarget) {
         elements.push(
           <a
             key={itemKey}
-            href={linkMatch[2]}
+            href={safeTarget}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[#0859D4] hover:underline font-medium inline-flex items-center gap-0.5 break-all"
@@ -53,14 +71,14 @@ function parseInline(text, keyPrefix = '') {
           </a>
         );
       } else {
-        elements.push(matchedStr);
+        elements.push(linkMatch ? linkMatch[1] : matchedStr);
       }
     } else if (matchedStr.startsWith('**') || matchedStr.startsWith('__')) {
       // Bold
       const content = matchedStr.slice(2, -2);
       elements.push(
         <strong key={itemKey} className="font-semibold text-[#17191F]">
-          {parseInline(content, itemKey)}
+          {parseInline(content, itemKey, depth + 1)}
         </strong>
       );
     } else if (matchedStr.startsWith('`') && matchedStr.endsWith('`')) {
@@ -82,7 +100,7 @@ function parseInline(text, keyPrefix = '') {
       const content = matchedStr.slice(1, -1);
       elements.push(
         <em key={itemKey} className="italic text-[#374151]">
-          {parseInline(content, itemKey)}
+          {parseInline(content, itemKey, depth + 1)}
         </em>
       );
     } else if (matchedStr.startsWith('http://') || matchedStr.startsWith('https://')) {

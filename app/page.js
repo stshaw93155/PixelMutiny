@@ -375,7 +375,7 @@ export default function HomePage() {
                 <a
                   href={AGENCY_INFO.founderLinkedIn}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="pm-btn pm-btn--outline pm-btn--sm"
                 >
                   LinkedIn ↗
@@ -383,7 +383,7 @@ export default function HomePage() {
                 <a
                   href={AGENCY_INFO.whatsappHref}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="pm-btn pm-btn--outline pm-btn--sm"
                 >
                   WhatsApp ↗
@@ -414,7 +414,7 @@ export default function HomePage() {
               <a
                 href={AGENCY_INFO.whatsappHref}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="pm-btn pm-btn--outline-dark"
               >
                 Message on WhatsApp ↗

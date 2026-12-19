@@ -184,7 +184,7 @@ export default function ScopeQuoteView({
                 .join(', ')} (${isUSD ? `$${totalScopeUSD}` : `₹${totalScopeINR}`}). Can we discuss?`
             )}`}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             style={{
               flex: 1,
               minWidth: '140px',

@@ -86,7 +86,7 @@ export default function MeetingConfirmedCard({ meta }) {
               <a
                 href={googleCalUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 py-2 px-3.5 rounded-lg bg-[#17191F] hover:bg-[#0859D4] text-white text-[12px] font-medium transition-all shadow-xs active:scale-[0.98]"
               >
                 <CalendarPlus className="w-3.5 h-3.5" />
@@ -110,7 +110,7 @@ export default function MeetingConfirmedCard({ meta }) {
               <a
                 href={whatsappUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 py-2 px-3.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-[12px] font-medium transition-all shadow-xs active:scale-[0.98]"
               >
                 <Phone className="w-3.5 h-3.5" />

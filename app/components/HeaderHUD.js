@@ -222,7 +222,7 @@ export default function HeaderHUD() {
             <a
               href={AGENCY_INFO.whatsappHref}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="pm-nav__wa"
             >
               WhatsApp ↗
@@ -284,7 +284,7 @@ export default function HeaderHUD() {
             <a
               href={AGENCY_INFO.whatsappHref}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="pm-btn pm-btn--outline pm-btn--full"
             >
               Message on WhatsApp ↗

@@ -176,7 +176,7 @@ export default function AgencyFooter() {
                 <a
                   href={AGENCY_INFO.whatsappHref}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="pm-footer__link"
                 >
                   {AGENCY_INFO.phoneDisplay}

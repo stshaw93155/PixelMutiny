@@ -1,6 +1,7 @@
 import { Space_Grotesk, Inter, IBM_Plex_Mono } from 'next/font/google';
 import './druva-theme.css';
 import GlobalShell from './components/GlobalShell';
+import { safeJsonLd } from '../lib/security';
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -114,7 +115,7 @@ export default function RootLayout({ children }) {
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(structuredData) }}
         />
         <GlobalShell>{children}</GlobalShell>
       </body>

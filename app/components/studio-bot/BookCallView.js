@@ -66,7 +66,7 @@ export default function BookCallView({
               <a
                 href={bookedMeeting.googleCalUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="py-2.5 px-4 rounded-lg bg-[#17191F] hover:bg-[#0859D4] text-white text-[12.5px] font-medium flex items-center justify-center gap-2 transition-all shadow-xs active:scale-[0.98]"
               >
                 <CalendarPlus className="w-4 h-4" />
@@ -86,7 +86,7 @@ export default function BookCallView({
               <a
                 href={bookedMeeting.whatsappUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="sm:col-span-2 py-2.5 px-4 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-[12.5px] font-medium flex items-center justify-center gap-2 transition-all shadow-xs active:scale-[0.98]"
               >
                 <Phone className="w-4 h-4" />
